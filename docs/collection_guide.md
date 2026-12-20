@@ -70,3 +70,8 @@ python -m scripts.validation.validate_bts \
 ```
 
 Technical outputs are JSON and JSONL under ignored logs/. The full registry and dictionary JSON live under docs/ so they can be reviewed without committing datasets. A fresh report/inventory filename is required for each rerun. Optional derived Parquet belongs under data/interim/ or data/processed/, with transformation provenance; no Parquet was produced here.
+
+
+## Pilot downloads and checks
+
+Start with the [data acquisition checklist](data_acquisition.md) for source links, July validation, FAA exports, optional datasets and proxy checks.
