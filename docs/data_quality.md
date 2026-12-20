@@ -78,3 +78,28 @@ CancellationCode and the five delay-cause fields have extensive missingness. The
 Duplicate equality compares parsed field strings across all 110 columns, without numeric coercion or trimming; differences only in CSV quoting are not separate values. Logical types are inferred from all accepted records, but raw columns stay VARCHAR. A successful technical profile is not an assertion that every official BTS business rule has been verified. HHMM and other domain checks are disclosed technical heuristics; 2400 is allowed. Source completeness relative to the reporting universe, official cancellation code mappings, timezone semantics, joins and conditional missingness still require verification. No quality remediation was applied.
 
 July 2024 validation was not run: no completed local file was found. No data was downloaded for this setup. FAA/SEC HTML files were inventoried and checksummed, not semantically validated. No statistical modeling or research analysis was performed.
+
+
+## Acquisition validation update — 19 December 2026
+
+The earlier absent-July/no-NOAA statements above are retained as history. July was found in Downloads and validated without relocation or redownload. Current acquisition evidence is in [the execution/review record](acquisition_execution.md) and per-file registry assets. Student verification remains pending.
+
+| Source/report | Rows | Columns | Technical status |
+| --- | ---: | ---: | --- |
+| July BTS | 634613 | 110 | quality_checked |
+| T-100 Jan 2023 | 34771 | 45 | quality_checked |
+| T-100 Jul 2024 | 38251 | 45 | quality_checked |
+| P-5.2 2023 Q1 | 582 | 63 | quality_checked |
+| P-5.2 2024 Q3 | 594 | 63 | quality_checked |
+| ORD operations Jan 2023 | 31 | 11 | quality_checked |
+| ORD operations Jul 2024 | 31 | 11 | quality_checked |
+| GHCNh ORD annual 2023 | 12912 | 329 | quality_checked |
+| GHCNh ORD annual 2024 | 13851 | 329 | quality_checked |
+
+July SHA-256: `08894d7a211469ff69234ea0ba5c8bad1abe565d0bfe3f1b547798a605078173`. Size: 287485513 bytes. All requested fields and all 31 dates are present, with no invalid/out-of-month dates, malformed records or exact duplicate rows detected; source unchanged. All-column names, inferred types and blank counts/percentages are in the local JSON report. The unnamed 110th column is retained.
+
+T-100 actual YEAR/MONTH values and P-5.2 actual YEAR/QUARTER values match the requested periods on every row. Archive CRCs, strict CSV shape and required fields passed. No exact duplicates were found under each validator’s stated equality definition. Missing values remain unchanged and are profiled, not reinterpreted.
+
+NOAA monthly subsets contain 1352 rows for January 2023 and 1118 for July 2024, retaining all 329 native fields. All 744 source-clock hour bins have observations in each month. This is not variable-level hourly completeness or proof that flags/sentinel values are acceptable. No timezone conversion, weather matching or missing-value filling was performed. FAA standard-report derivatives preserve 11 displayed cell strings, not the bulk-download dictionary.
+
+FAA equipment-delay validation is **not run**: no equipment rows were acquired because the public Delays view redirects to the FAA portal. Initial BTS search-form and CSV-sniffer adapter issues were corrected and regression-tested; they are not unresolved data-source blockers. See [manual steps and review](acquisition_execution.md).

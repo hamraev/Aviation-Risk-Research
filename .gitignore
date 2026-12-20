@@ -21,6 +21,7 @@ __pycache__/
 *.zip
 *.duckdb
 *.duckdb.wal
+docs/*.json.lock
 
 # Generated datasets and runtime logs; retain directory placeholders.
 data/interim/*

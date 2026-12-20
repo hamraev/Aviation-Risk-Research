@@ -66,3 +66,59 @@ For continuous measures, check agreement as well as correlation. A proxy twice t
 - [ ] Keep student-maintained event, source and event-source link records in `data/manual/`. Track source locators, attribution certainty, time zones, UTC conversions, affected entities and conflicting evidence. Preserve unknowns. Check carrier and airport crosswalks, midnight rollover, unmatched keys and row counts before and after joins.
 - [ ] Confirm a comparable non-event period for each pilot and collect the same variables for it. Expand dates only after the team defines the required coverage. For annual frequency, retain continuous observation periods, including quiet days, and a consistent event finding procedure.
 - [ ] Students should explain one flight, one facility-day and one independent outage in their own words. Record AI assistance in the [usage log](ai_usage_log.md). This document is for acquisition planning only.
+
+
+## Acquisition execution update — July BTS
+
+Located the completed July file in Downloads; no redownload or relocation was performed. Validation status: quality_checked. Accepted records: 634613; columns: 110. The registry now records the actual external path and checksum; the earlier absence statements describe the initial repository-only search. Technical report: logs/validation/bts-2024-07-acquisition/report.json.
+
+- Acquisition evidence 2026-12-20T01:38:31.530503+00:00: `noaa_ghcn_hourly` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/noaa/GHCNh_USW00094846_2023.parquet`; 1188782 bytes; `sha256:6f7f40dd5eb88588c5219f659a41f5ac1181551761aea2c97aab7ed1c0534ddd`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:38:42.295168+00:00: `noaa_ghcn_hourly` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/noaa/GHCNh_USW00094846_2024.parquet`; 1243216 bytes; `sha256:16312c595a0c78e042b479f72d8673d0eccd70bb74f6e3bcdd119235439743da`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:38:42.901299+00:00: `faa_atcscc_advisories` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/faa/advisory_indexes/ATCSCC_2023-01-11_index.html`; 33966 bytes; `sha256:089a9fb0e73bb3ea419f077f7fc4e03d11b6a8eb86d4a9d7b173e4aac4022124`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:38:43.382839+00:00: `faa_atcscc_advisories` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/faa/advisory_indexes/ATCSCC_2024-07-19_index.html`; 53963 bytes; `sha256:487299e3ee1c1cd75b86c420aa7d9e09f8ddbae52c3c391672f8be5cc2938d04`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:41:20.494979+00:00: `faa_opsnet_airport_operations` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/faa/OPSNET_operations_ORD_2023-01.html`; 18944 bytes; `sha256:928cd01c4001b29cebd023bec9b7e22e403f3d20ee9e681e959c79561a0eba26`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:42:34.899760+00:00: `bts_t100_domestic_segment` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/t100_2023_01.zip`; 1247290 bytes; `sha256:a4697133920ef9e0bf9e19d26884f91493e97d433d0709da5b9e294ff9db2e52`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:42:39.756360+00:00: `bts_form41_p52` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/p52_2023_01.zip`; 44072 bytes; `sha256:c7e7dad72789c932d6f629975ac0be505d3b1b0dc3d5854a0258c3401eaa371a`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:42:49.576799+00:00: `bts_t100_domestic_segment` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/t100_2024_07.zip`; 1363367 bytes; `sha256:a60af83cf617c7653a69051c515df5cad8c38e1128fb433594a8e7be9abd8dc6`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:42:53.919025+00:00: `bts_form41_p52` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/p52_2024_03.zip`; 42730 bytes; `sha256:2dcddc0b35af91e522334967567be880cfb04cf65455eb8dec7941b5aaebbf62`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:47:12.263215+00:00: `faa_opsnet_airport_operations` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/faa/OPSNET_operations_ORD_2024-07.html`; 18952 bytes; `sha256:e54325270f982dffe3e48a7852be1deb240c4e1e68518e03d8ca6191a7e748f1`; status `downloaded`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.696222+00:00: `bts_t100_domestic_segment` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/t100_2023_01/T_T100D_SEGMENT_ALL_CARRIER.csv`; 9643694 bytes; `sha256:9bd54e6b7c4f1e3049667c252a4631ed568073185577511cd8ddf1260df83395`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.705647+00:00: `bts_t100_domestic_segment` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/t100_2024_07/T_T100D_SEGMENT_ALL_CARRIER.csv`; 10589547 bytes; `sha256:232a0803efb7a3524de5d8fd0e2ba62a5ca2c5b1c5e4c3cacab1d847a5393843`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.706993+00:00: `bts_form41_p52` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/p52_2023_01/T_F41SCHEDULE_P52.csv`; 177462 bytes; `sha256:730abf55412c3d5ab67cf211b79cf384b10cd78a5ecc52ae602de0aad642ed42`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.708237+00:00: `bts_form41_p52` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/p52_2024_03/T_F41SCHEDULE_P52.csv`; 174389 bytes; `sha256:3382feefccd32adb05c2bd0e6a0c1e012d0f03bd6b507bc8690711ba91860281`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.710714+00:00: `noaa_ghcn_hourly` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/noaa/GHCNh_USW00094846_2023.parquet`; 1188782 bytes; `sha256:6f7f40dd5eb88588c5219f659a41f5ac1181551761aea2c97aab7ed1c0534ddd`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.713396+00:00: `noaa_ghcn_hourly` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/noaa/GHCNh_USW00094846_2024.parquet`; 1243216 bytes; `sha256:16312c595a0c78e042b479f72d8673d0eccd70bb74f6e3bcdd119235439743da`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.714775+00:00: `faa_opsnet_airport_operations` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/faa/OPSNET_operations_ORD_2023-01.html`; 18944 bytes; `sha256:928cd01c4001b29cebd023bec9b7e22e403f3d20ee9e681e959c79561a0eba26`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+- Acquisition evidence 2026-12-20T01:50:48.715682+00:00: `faa_opsnet_airport_operations` — `/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/faa/OPSNET_operations_ORD_2024-07.html`; 18952 bytes; `sha256:e54325270f982dffe3e48a7852be1deb240c4e1e68518e03d8ca6191a7e748f1`; status `quality_checked`. Reused existing file: False. Per-file metadata is retained in the registry.
+
+## Current priority outcomes and engineering review
+
+The original checklist and research notes above remain intact. Its earlier “download started”, missing-file and no-acquisition descriptions are historical. The [execution and review record](acquisition_execution.md) is the current technical handoff:
+
+| Priority | Current outcome |
+| --- | --- |
+| July BTS | Completed file reused from Downloads and validated: 634613 rows, 110 columns, all 31 dates; original path/bytes retained |
+| OPSNET equipment delays | Blocked: public Delays view redirects to FAA portal, including after normal public-session initialization. No equipment rows acquired; exact manual steps provided in the execution record |
+| OPSNET airport operations | ORD public standard reports acquired and checked for both months, 31 facility-day rows / 11 displayed columns each; not authenticated bulk downloads |
+| Historical advisories | Both date queries return populated indexes; original saved advisory 027 not redownloaded; no notice-to-incident classification |
+| NOAA hourly | Official ORD GHCNh station USW00094846 annual 2023/2024 files acquired; target-month subsets and technical profiles saved; variable/QC/time semantics remain unverified |
+| T-100 / Form 41 | Both target months / corresponding quarters acquired, with original archives, CSVs, metadata and period/schema checks |
+
+The prior proxy/methodology discussion is preserved student-facing context, not analysis performed or endorsed by this coding assistant. No proxy validation, financial estimation, causal inference or modeling was done. The ORD pilot is an engineering access scope, not a student-approved research sample. See [current source schema metadata](acquired_schemas.json), [quality results](data_quality.md) and [AI history](ai_usage_log.md). Raw data and technical logs remain excluded from Git; no commit or push was made.

@@ -32,3 +32,9 @@ Only source discovery and access documentation were consulted. No external resea
 | NASA ASRS | [Database description](https://asrs.arc.nasa.gov/overview/database.html), [request instructions](https://asrs.arc.nasa.gov/search/requesting.html) | Export access and completeness not tested; students assess suitability |
 
 The original source observations are retained separately in the inventory. Coverage fields stay unknown where a precise start/end or actual extract scope was not established.
+
+## Acquisition asset history update
+
+Current successful acquisitions are now attached under each dataset's `assets` array. Top-level size/count/path fields identify a representative acquired/validated asset, not the sum of all assets; look at each asset's own checksum, reporting-period selection, retrieval date and validation report. Replaying an unchanged source preserves its prior validation evidence and does not invent a new download date. Parent status is not downgraded merely by reusing an already registered containing archive.
+
+Original archives and extracted CSVs are separate assets, not separate research datasets. NOAA row counts at dataset level describe an annual raw file, while target-month subset counts are in its technical report. Earlier failed BTS search-form attempts are preserved as corrected adapter failures, not current source blockers. The actual current acquisition blocker is FAA equipment delays. Nothing is marked unavailable globally from a redirect or a missing local file. Earlier documentation-only and unknown-direct-URL notes describe the initial setup; actual confirmed endpoints and successful local assets now provide acquisition evidence.

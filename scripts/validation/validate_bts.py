@@ -38,12 +38,12 @@ def month_dates(month: str) -> set[str]:
             for day in range(1, calendar.monthrange(year, number)[1] + 1)}
 
 
-def inspect_records(path: Path) -> dict:
+def inspect_records(path: Path, delimiter: str = ',') -> dict:
     """Independent streaming shape check; do not repair malformed records."""
     result = {'complete': True, 'records_seen': 0, 'wrong_width_records': 0,
               'blank_records': 0, 'examples': [], 'syntax_error': None}
     with path.open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.reader(stream, strict=True)
+        reader = csv.reader(stream, strict=True, delimiter=delimiter)
         try:
             header = next(reader)
         except StopIteration:

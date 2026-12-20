@@ -1,0 +1,3766 @@
+[
+  {
+    "source": "/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/t100_2023_01/T_T100D_SEGMENT_ALL_CARRIER.csv",
+    "report": "logs/validation/t100-2023-01.json",
+    "granularity": "monthly segment aggregate",
+    "definition_source": "data/raw/bts/t100_2023_01/Documentation.csv",
+    "columns": [
+      {
+        "name": "DEPARTURES_SCHEDULED",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Departures Scheduled"
+      },
+      {
+        "name": "DEPARTURES_PERFORMED",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Departures Performed"
+      },
+      {
+        "name": "PAYLOAD",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Available Payload (pounds)"
+      },
+      {
+        "name": "SEATS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Available Seats"
+      },
+      {
+        "name": "PASSENGERS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Non-Stop Segment Passengers Transported"
+      },
+      {
+        "name": "FREIGHT",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Non-Stop Segment Freight Transported (pounds)"
+      },
+      {
+        "name": "MAIL",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Non-Stop Segment Mail Transported (pounds)"
+      },
+      {
+        "name": "DISTANCE",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Distance between airports (miles)"
+      },
+      {
+        "name": "RAMP_TO_RAMP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Ramp to Ramp Time (minutes)"
+      },
+      {
+        "name": "AIR_TIME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Airborne Time (minutes)"
+      },
+      {
+        "name": "UNIQUE_CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+      },
+      {
+        "name": "AIRLINE_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+      },
+      {
+        "name": "UNIQUE_CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Name. When the same name has been used by multiple carriers, a numeric suffix is used for earlier users, for example, Air Caribbean, Air Caribbean (1)."
+      },
+      {
+        "name": "UNIQUE_CARRIER_ENTITY",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Entity for a Carrier's Operation Region."
+      },
+      {
+        "name": "REGION",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier's Operation Region. Carriers Report Data by Operation Region"
+      },
+      {
+        "name": "CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier Code."
+      },
+      {
+        "name": "CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Name"
+      },
+      {
+        "name": "CARRIER_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group Code.  Used in Legacy Analysis"
+      },
+      {
+        "name": "CARRIER_GROUP_NEW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group New"
+      },
+      {
+        "name": "ORIGIN_AIRPORT_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+      },
+      {
+        "name": "ORIGIN_AIRPORT_SEQ_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+      },
+      {
+        "name": "ORIGIN_CITY_MARKET_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+      },
+      {
+        "name": "ORIGIN",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport"
+      },
+      {
+        "name": "ORIGIN_CITY_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin City"
+      },
+      {
+        "name": "ORIGIN_STATE_ABR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin State Code"
+      },
+      {
+        "name": "ORIGIN_STATE_FIPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin State FIPS (U.S. Federal Information Processing Standard Codes)"
+      },
+      {
+        "name": "ORIGIN_STATE_NM",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, State Name"
+      },
+      {
+        "name": "ORIGIN_WAC",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, World Area Code"
+      },
+      {
+        "name": "DEST_AIRPORT_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+      },
+      {
+        "name": "DEST_AIRPORT_SEQ_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+      },
+      {
+        "name": "DEST_CITY_MARKET_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+      },
+      {
+        "name": "DEST",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport"
+      },
+      {
+        "name": "DEST_CITY_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination City"
+      },
+      {
+        "name": "DEST_STATE_ABR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination State Code"
+      },
+      {
+        "name": "DEST_STATE_FIPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination State FIPS (U.S. Federal Information Processing Standard Codes)"
+      },
+      {
+        "name": "DEST_STATE_NM",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, State Name"
+      },
+      {
+        "name": "DEST_WAC",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, World Area Code"
+      },
+      {
+        "name": "AIRCRAFT_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Group"
+      },
+      {
+        "name": "AIRCRAFT_TYPE",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Type"
+      },
+      {
+        "name": "AIRCRAFT_CONFIG",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Configuration"
+      },
+      {
+        "name": "YEAR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Year"
+      },
+      {
+        "name": "QUARTER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Quarter"
+      },
+      {
+        "name": "MONTH",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Month"
+      },
+      {
+        "name": "DISTANCE_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Distance Intervals, every 500 Miles, for Flight Segment"
+      },
+      {
+        "name": "CLASS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Service Class"
+      }
+    ],
+    "notes": "CSV profiling storage is VARCHAR, not a coerced official data type. Units only as stated by supplied definitions; missingness not imputed."
+  },
+  {
+    "source": "/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/t100_2024_07/T_T100D_SEGMENT_ALL_CARRIER.csv",
+    "report": "logs/validation/t100-2024-07.json",
+    "granularity": "monthly segment aggregate",
+    "definition_source": "data/raw/bts/t100_2024_07/Documentation.csv",
+    "columns": [
+      {
+        "name": "DEPARTURES_SCHEDULED",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Departures Scheduled"
+      },
+      {
+        "name": "DEPARTURES_PERFORMED",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Departures Performed"
+      },
+      {
+        "name": "PAYLOAD",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Available Payload (pounds)"
+      },
+      {
+        "name": "SEATS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Available Seats"
+      },
+      {
+        "name": "PASSENGERS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Non-Stop Segment Passengers Transported"
+      },
+      {
+        "name": "FREIGHT",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Non-Stop Segment Freight Transported (pounds)"
+      },
+      {
+        "name": "MAIL",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Non-Stop Segment Mail Transported (pounds)"
+      },
+      {
+        "name": "DISTANCE",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Distance between airports (miles)"
+      },
+      {
+        "name": "RAMP_TO_RAMP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Ramp to Ramp Time (minutes)"
+      },
+      {
+        "name": "AIR_TIME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Airborne Time (minutes)"
+      },
+      {
+        "name": "UNIQUE_CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+      },
+      {
+        "name": "AIRLINE_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+      },
+      {
+        "name": "UNIQUE_CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Name. When the same name has been used by multiple carriers, a numeric suffix is used for earlier users, for example, Air Caribbean, Air Caribbean (1)."
+      },
+      {
+        "name": "UNIQUE_CARRIER_ENTITY",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Entity for a Carrier's Operation Region."
+      },
+      {
+        "name": "REGION",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier's Operation Region. Carriers Report Data by Operation Region"
+      },
+      {
+        "name": "CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier Code."
+      },
+      {
+        "name": "CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Name"
+      },
+      {
+        "name": "CARRIER_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group Code.  Used in Legacy Analysis"
+      },
+      {
+        "name": "CARRIER_GROUP_NEW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group New"
+      },
+      {
+        "name": "ORIGIN_AIRPORT_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+      },
+      {
+        "name": "ORIGIN_AIRPORT_SEQ_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+      },
+      {
+        "name": "ORIGIN_CITY_MARKET_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+      },
+      {
+        "name": "ORIGIN",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport"
+      },
+      {
+        "name": "ORIGIN_CITY_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin City"
+      },
+      {
+        "name": "ORIGIN_STATE_ABR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin State Code"
+      },
+      {
+        "name": "ORIGIN_STATE_FIPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin State FIPS (U.S. Federal Information Processing Standard Codes)"
+      },
+      {
+        "name": "ORIGIN_STATE_NM",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, State Name"
+      },
+      {
+        "name": "ORIGIN_WAC",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Origin Airport, World Area Code"
+      },
+      {
+        "name": "DEST_AIRPORT_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, Airport ID. An identification number assigned by US DOT to identify a unique airport.  Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+      },
+      {
+        "name": "DEST_AIRPORT_SEQ_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, Airport Sequence ID. An identification number assigned by US DOT to identify a unique airport at a given point of time.  Airport attributes, such as airport name or coordinates, may change over time."
+      },
+      {
+        "name": "DEST_CITY_MARKET_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, City Market ID. City Market ID is an identification number assigned by US DOT to identify a city market.  Use this field to consolidate airports serving the same city market."
+      },
+      {
+        "name": "DEST",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport"
+      },
+      {
+        "name": "DEST_CITY_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination City"
+      },
+      {
+        "name": "DEST_STATE_ABR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination State Code"
+      },
+      {
+        "name": "DEST_STATE_FIPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination State FIPS (U.S. Federal Information Processing Standard Codes)"
+      },
+      {
+        "name": "DEST_STATE_NM",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, State Name"
+      },
+      {
+        "name": "DEST_WAC",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Destination Airport, World Area Code"
+      },
+      {
+        "name": "AIRCRAFT_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Group"
+      },
+      {
+        "name": "AIRCRAFT_TYPE",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Type"
+      },
+      {
+        "name": "AIRCRAFT_CONFIG",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Configuration"
+      },
+      {
+        "name": "YEAR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Year"
+      },
+      {
+        "name": "QUARTER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Quarter"
+      },
+      {
+        "name": "MONTH",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Month"
+      },
+      {
+        "name": "DISTANCE_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Distance Intervals, every 500 Miles, for Flight Segment"
+      },
+      {
+        "name": "CLASS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Service Class"
+      }
+    ],
+    "notes": "CSV profiling storage is VARCHAR, not a coerced official data type. Units only as stated by supplied definitions; missingness not imputed."
+  },
+  {
+    "source": "/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/p52_2023_01/T_F41SCHEDULE_P52.csv",
+    "report": "logs/validation/p52-2023-Q1.json",
+    "granularity": "quarterly aircraft expense schedule",
+    "definition_source": "data/raw/bts/p52_2023_01/Documentation.csv",
+    "columns": [
+      {
+        "name": "PILOT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51230 - Pilots And Copilots (000)"
+      },
+      {
+        "name": "OTH_FLT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51240 - Other Flight Personnel (000)"
+      },
+      {
+        "name": "TRAIN_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51281 - Trainees And Instructors (000)"
+      },
+      {
+        "name": "PERS_EXP_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51360 - Personnel Expenses (000)"
+      },
+      {
+        "name": "PRO_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51410 - Professional And Technical Fees And Expenses (000)"
+      },
+      {
+        "name": "INTERCHG_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51437 - Aircraft Interchange Charges (000)"
+      },
+      {
+        "name": "FUEL_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51451 - Aircraft Fuel (000)"
+      },
+      {
+        "name": "OIL_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51452 - Aircraft Oil (000)"
+      },
+      {
+        "name": "RENTAL_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51470 - Rentals (000)"
+      },
+      {
+        "name": "OTHER_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51530 - Other Supplies (000)"
+      },
+      {
+        "name": "INS_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51551 - Insurance Purchased - General (000)"
+      },
+      {
+        "name": "BENEFITS_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51570 - Employee Benefits And Pensions (000)"
+      },
+      {
+        "name": "INCIDENT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51580 - Injuries, Loss, And Damage (000)"
+      },
+      {
+        "name": "PAY_TAX_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51680 - Taxes - Payroll (000)"
+      },
+      {
+        "name": "OTH_TAX_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51690 - Taxes - Other Than Payroll (000)"
+      },
+      {
+        "name": "OTHER_EXP_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51710 - Other Expenses (000)"
+      },
+      {
+        "name": "TOT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51990 - Total Flying Operations (000)"
+      },
+      {
+        "name": "AIRFRAME_LABOR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52251 - Labor - Airframes (000)"
+      },
+      {
+        "name": "ENGINE_LABOR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52252 - Labor - Aircraft Engines (000)"
+      },
+      {
+        "name": "AIRFRAME_REPAIR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52431 - Airframe Repairs (000)"
+      },
+      {
+        "name": "ENGINE_REPAIRS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52432 - Aircraft Engine Repairs (000)"
+      },
+      {
+        "name": "INTERCHG_CHARG",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52437 - Aircraft Interchange Charges (000)"
+      },
+      {
+        "name": "AIRFRAME_MATERIALS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52461 - Materials - Airframes (000)"
+      },
+      {
+        "name": "ENGINE_MATERIALS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52462 - Materials - Aircraft Engines (000)"
+      },
+      {
+        "name": "AIRFRAME_ALLOW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52721 - Airworthiness Allowance Provisions - Airframes (000)"
+      },
+      {
+        "name": "AIRFRAME_OVERHAULS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52723 - Airframe Overhauls Deferred, Credit (-) (000)"
+      },
+      {
+        "name": "ENGINE_ALLOW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52726 - Airworthiness Allowance Provisions - Aircraft Engines (000)"
+      },
+      {
+        "name": "ENGINE_OVERHAULS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52728 - Aircraft Engine Overhauls Deferred, Credit (-) (000)"
+      },
+      {
+        "name": "TOT_DIR_MAINT",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52780 - Total Direct Maintenance - Flight Equipment (000)"
+      },
+      {
+        "name": "AP_MT_BURDEN",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52796 - Applied Maintenance Burden - Flight Equipment (000)"
+      },
+      {
+        "name": "TOT_FLT_MAINT_MEMO",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52990 - Total Flight Equipment Maintenance (000)"
+      },
+      {
+        "name": "NET_OBSOL_PARTS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70739 - Net Obsolescence And Deterioration - Expendable Parts (000)"
+      },
+      {
+        "name": "AIRFRAME_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70751 - Airframes (000)"
+      },
+      {
+        "name": "ENGINE_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70752 - Aircraft Engines (000)"
+      },
+      {
+        "name": "PARTS_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70753 - Airframe Parts (000)"
+      },
+      {
+        "name": "ENG_PARTS_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70754 - Aircraft Engine Parts (000)"
+      },
+      {
+        "name": "OTH_FLT_EQUIP_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70755 - Other Flight Equipment (000)"
+      },
+      {
+        "name": "OTH_FLT_EQUIP_DEP_GRP_I",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70756 - Total Depreciation (7075.1 - 7075.5) (000)"
+      },
+      {
+        "name": "FLT_EQUIP_A_EXP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70761 - Amortization Expense - Capital Leases - Flight Equipment (000)"
+      },
+      {
+        "name": "FLY_OPS_EXP_I_A",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70981 - Flying Operations (000)"
+      },
+      {
+        "name": "TOT_AIR_OP_EXPENSES",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70989 - Total Aircraft Operating Expense (Direct Operating Expense) (000)"
+      },
+      {
+        "name": "DEV_N_PREOP_EXP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70741 - Amortization - Developmental And Preop. Expense (000)"
+      },
+      {
+        "name": "OTH_INTANGIBLES",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70742 - Amortization - Other Intangibles (000)"
+      },
+      {
+        "name": "EQUIP_N_HANGAR_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70758 - Depreciation - Maintenance Equipment And Hangars (000)"
+      },
+      {
+        "name": "G_PROP_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70759 - Depreciation - General Ground Property (000)"
+      },
+      {
+        "name": "CAP_LEASES_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70762 - Amortization - Capital Leases (000)"
+      },
+      {
+        "name": "TOTAL_AIR_HOURS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Z6500 - Total Aircraft Airborne Hours (000) - The time the aircraft leaves the ground until the time it touches the ground again."
+      },
+      {
+        "name": "AIR_DAYS_ASSIGN",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Z8100 - Aircraft Days Assigned (000) - The number of days the aircraft (owned or leased) is available for service."
+      },
+      {
+        "name": "AIR_FUELS_ISSUED",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Z9210 - Aircraft Fuel Issued in gallons (000) - The amount of fuel issued during the reporting period for revenue and non-revenue flights."
+      },
+      {
+        "name": "AIRCRAFT_CONFIG",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Configuration"
+      },
+      {
+        "name": "AIRCRAFT_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Group"
+      },
+      {
+        "name": "AIRCRAFT_TYPE",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Type"
+      },
+      {
+        "name": "AIRLINE_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+      },
+      {
+        "name": "UNIQUE_CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+      },
+      {
+        "name": "UNIQUE_CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Name. When the same name has been used by multiple carriers, a numeric suffix is used for earlier users, for example, Air Caribbean, Air Caribbean (1)."
+      },
+      {
+        "name": "CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier Code."
+      },
+      {
+        "name": "CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Name"
+      },
+      {
+        "name": "UNIQUE_CARRIER_ENTITY",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Entity for a Carrier's Operation Region."
+      },
+      {
+        "name": "REGION",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier's Operation Region. Carriers Report Data by Operation Region"
+      },
+      {
+        "name": "CARRIER_GROUP_NEW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group New"
+      },
+      {
+        "name": "CARRIER_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group Code.  Used in Legacy Analysis"
+      },
+      {
+        "name": "YEAR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Year"
+      },
+      {
+        "name": "QUARTER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Quarter (1-4)"
+      }
+    ],
+    "notes": "CSV profiling storage is VARCHAR, not a coerced official data type. Units only as stated by supplied definitions; missingness not imputed."
+  },
+  {
+    "source": "/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/bts/p52_2024_03/T_F41SCHEDULE_P52.csv",
+    "report": "logs/validation/p52-2024-Q3.json",
+    "granularity": "quarterly aircraft expense schedule",
+    "definition_source": "data/raw/bts/p52_2024_03/Documentation.csv",
+    "columns": [
+      {
+        "name": "PILOT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51230 - Pilots And Copilots (000)"
+      },
+      {
+        "name": "OTH_FLT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51240 - Other Flight Personnel (000)"
+      },
+      {
+        "name": "TRAIN_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51281 - Trainees And Instructors (000)"
+      },
+      {
+        "name": "PERS_EXP_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51360 - Personnel Expenses (000)"
+      },
+      {
+        "name": "PRO_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51410 - Professional And Technical Fees And Expenses (000)"
+      },
+      {
+        "name": "INTERCHG_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51437 - Aircraft Interchange Charges (000)"
+      },
+      {
+        "name": "FUEL_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51451 - Aircraft Fuel (000)"
+      },
+      {
+        "name": "OIL_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51452 - Aircraft Oil (000)"
+      },
+      {
+        "name": "RENTAL_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51470 - Rentals (000)"
+      },
+      {
+        "name": "OTHER_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51530 - Other Supplies (000)"
+      },
+      {
+        "name": "INS_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51551 - Insurance Purchased - General (000)"
+      },
+      {
+        "name": "BENEFITS_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51570 - Employee Benefits And Pensions (000)"
+      },
+      {
+        "name": "INCIDENT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51580 - Injuries, Loss, And Damage (000)"
+      },
+      {
+        "name": "PAY_TAX_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51680 - Taxes - Payroll (000)"
+      },
+      {
+        "name": "OTH_TAX_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51690 - Taxes - Other Than Payroll (000)"
+      },
+      {
+        "name": "OTHER_EXP_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51710 - Other Expenses (000)"
+      },
+      {
+        "name": "TOT_FLY_OPS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "51990 - Total Flying Operations (000)"
+      },
+      {
+        "name": "AIRFRAME_LABOR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52251 - Labor - Airframes (000)"
+      },
+      {
+        "name": "ENGINE_LABOR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52252 - Labor - Aircraft Engines (000)"
+      },
+      {
+        "name": "AIRFRAME_REPAIR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52431 - Airframe Repairs (000)"
+      },
+      {
+        "name": "ENGINE_REPAIRS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52432 - Aircraft Engine Repairs (000)"
+      },
+      {
+        "name": "INTERCHG_CHARG",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52437 - Aircraft Interchange Charges (000)"
+      },
+      {
+        "name": "AIRFRAME_MATERIALS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52461 - Materials - Airframes (000)"
+      },
+      {
+        "name": "ENGINE_MATERIALS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52462 - Materials - Aircraft Engines (000)"
+      },
+      {
+        "name": "AIRFRAME_ALLOW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52721 - Airworthiness Allowance Provisions - Airframes (000)"
+      },
+      {
+        "name": "AIRFRAME_OVERHAULS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52723 - Airframe Overhauls Deferred, Credit (-) (000)"
+      },
+      {
+        "name": "ENGINE_ALLOW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52726 - Airworthiness Allowance Provisions - Aircraft Engines (000)"
+      },
+      {
+        "name": "ENGINE_OVERHAULS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52728 - Aircraft Engine Overhauls Deferred, Credit (-) (000)"
+      },
+      {
+        "name": "TOT_DIR_MAINT",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52780 - Total Direct Maintenance - Flight Equipment (000)"
+      },
+      {
+        "name": "AP_MT_BURDEN",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52796 - Applied Maintenance Burden - Flight Equipment (000)"
+      },
+      {
+        "name": "TOT_FLT_MAINT_MEMO",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "52990 - Total Flight Equipment Maintenance (000)"
+      },
+      {
+        "name": "NET_OBSOL_PARTS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70739 - Net Obsolescence And Deterioration - Expendable Parts (000)"
+      },
+      {
+        "name": "AIRFRAME_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70751 - Airframes (000)"
+      },
+      {
+        "name": "ENGINE_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70752 - Aircraft Engines (000)"
+      },
+      {
+        "name": "PARTS_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70753 - Airframe Parts (000)"
+      },
+      {
+        "name": "ENG_PARTS_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70754 - Aircraft Engine Parts (000)"
+      },
+      {
+        "name": "OTH_FLT_EQUIP_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70755 - Other Flight Equipment (000)"
+      },
+      {
+        "name": "OTH_FLT_EQUIP_DEP_GRP_I",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70756 - Total Depreciation (7075.1 - 7075.5) (000)"
+      },
+      {
+        "name": "FLT_EQUIP_A_EXP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70761 - Amortization Expense - Capital Leases - Flight Equipment (000)"
+      },
+      {
+        "name": "FLY_OPS_EXP_I_A",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70981 - Flying Operations (000)"
+      },
+      {
+        "name": "TOT_AIR_OP_EXPENSES",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70989 - Total Aircraft Operating Expense (Direct Operating Expense) (000)"
+      },
+      {
+        "name": "DEV_N_PREOP_EXP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70741 - Amortization - Developmental And Preop. Expense (000)"
+      },
+      {
+        "name": "OTH_INTANGIBLES",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70742 - Amortization - Other Intangibles (000)"
+      },
+      {
+        "name": "EQUIP_N_HANGAR_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70758 - Depreciation - Maintenance Equipment And Hangars (000)"
+      },
+      {
+        "name": "G_PROP_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70759 - Depreciation - General Ground Property (000)"
+      },
+      {
+        "name": "CAP_LEASES_DEP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "70762 - Amortization - Capital Leases (000)"
+      },
+      {
+        "name": "TOTAL_AIR_HOURS",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Z6500 - Total Aircraft Airborne Hours (000) - The time the aircraft leaves the ground until the time it touches the ground again."
+      },
+      {
+        "name": "AIR_DAYS_ASSIGN",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Z8100 - Aircraft Days Assigned (000) - The number of days the aircraft (owned or leased) is available for service."
+      },
+      {
+        "name": "AIR_FUELS_ISSUED",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Z9210 - Aircraft Fuel Issued in gallons (000) - The amount of fuel issued during the reporting period for revenue and non-revenue flights."
+      },
+      {
+        "name": "AIRCRAFT_CONFIG",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Configuration"
+      },
+      {
+        "name": "AIRCRAFT_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Group"
+      },
+      {
+        "name": "AIRCRAFT_TYPE",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Aircraft Type"
+      },
+      {
+        "name": "AIRLINE_ID",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "An identification number assigned by US DOT to identify a unique airline (carrier). A unique airline (carrier) is defined as one holding and reporting under the same DOT certificate regardless of its Code, Name, or holding company/corporation."
+      },
+      {
+        "name": "UNIQUE_CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Code. When the same code has been used by multiple carriers, a numeric suffix is used for earlier users, for example, PA, PA(1), PA(2). Use this field for analysis across a range of years."
+      },
+      {
+        "name": "UNIQUE_CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Carrier Name. When the same name has been used by multiple carriers, a numeric suffix is used for earlier users, for example, Air Caribbean, Air Caribbean (1)."
+      },
+      {
+        "name": "CARRIER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Code assigned by IATA and commonly used to identify a carrier. As the same code may have been assigned to different carriers over time, the code is not always unique. For analysis, use the Unique Carrier Code."
+      },
+      {
+        "name": "CARRIER_NAME",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Name"
+      },
+      {
+        "name": "UNIQUE_CARRIER_ENTITY",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Unique Entity for a Carrier's Operation Region."
+      },
+      {
+        "name": "REGION",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier's Operation Region. Carriers Report Data by Operation Region"
+      },
+      {
+        "name": "CARRIER_GROUP_NEW",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group New"
+      },
+      {
+        "name": "CARRIER_GROUP",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Carrier Group Code.  Used in Legacy Analysis"
+      },
+      {
+        "name": "YEAR",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Year"
+      },
+      {
+        "name": "QUARTER",
+        "storage_type": "VARCHAR",
+        "supplied_source_definition": "Quarter (1-4)"
+      }
+    ],
+    "notes": "CSV profiling storage is VARCHAR, not a coerced official data type. Units only as stated by supplied definitions; missingness not imputed."
+  },
+  {
+    "source": "/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/noaa/GHCNh_USW00094846_2023.parquet",
+    "report": "logs/validation/noaa-ORD-2023/report.json",
+    "granularity": "source weather observation; more than one row may occur within an hour",
+    "columns": [
+      {
+        "name": "STATION",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Station_name",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "DATE",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Year",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Month",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Day",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Hour",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Minute",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "LATITUDE",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "LONGITUDE",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "ELEVATION",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "temperature",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "temperature_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "dew_point_temperature_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "station_level_pressure_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "sea_level_pressure_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "wind_speed_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "wind_gust_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "wet_bulb_temperature_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "snow_depth_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "altimeter_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_5_minute_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_15_minute_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_3_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_6_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_9_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_12_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_15_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_18_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_21_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_24_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      }
+    ],
+    "notes": "Native source Parquet types. Quality/source/measurement flags retained; units, sentinel meanings and time basis require official metadata verification."
+  },
+  {
+    "source": "/Users/gayrathamraev/Documents/Aviation Risk Research/data/raw/noaa/GHCNh_USW00094846_2024.parquet",
+    "report": "logs/validation/noaa-ORD-2024/report.json",
+    "granularity": "source weather observation; more than one row may occur within an hour",
+    "columns": [
+      {
+        "name": "STATION",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Station_name",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "DATE",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Year",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Month",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Day",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Hour",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "Minute",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "LATITUDE",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "LONGITUDE",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "ELEVATION",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "temperature",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "temperature_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "temperature_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "dew_point_temperature_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "dew_point_temperature_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "station_level_pressure_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "station_level_pressure_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "sea_level_pressure_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sea_level_pressure_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_direction_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "wind_speed_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_speed_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "wind_gust_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wind_gust_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "relative_humidity_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "wet_bulb_temperature_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "wet_bulb_temperature_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_MW3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AU3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pres_wx_AW3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "snow_depth_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "snow_depth_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "visibility_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "altimeter_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "altimeter_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "pressure_3hr_change_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_condition_baseht_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "ceiling_height_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_layer_baseht_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_1_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_2_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_3_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "sky_cover_summation_baseht_4_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_5_minute_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_5_minute_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_15_minute_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_minute_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_3_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_3_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_6_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_6_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_9_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_9_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_12_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_12_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_15_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_15_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_18_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_18_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_21_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_21_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour",
+        "storage_type": "DOUBLE"
+      },
+      {
+        "name": "precipitation_24_hour_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "precipitation_24_hour_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Measurement_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Quality_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Report_Type",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Source_Code",
+        "storage_type": "VARCHAR"
+      },
+      {
+        "name": "REM_Source_Station_ID",
+        "storage_type": "VARCHAR"
+      }
+    ],
+    "notes": "Native source Parquet types. Quality/source/measurement flags retained; units, sentinel meanings and time basis require official metadata verification."
+  }
+]

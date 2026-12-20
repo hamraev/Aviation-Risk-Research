@@ -82,3 +82,10 @@ Missing locally: July 2024 BTS; FAA OPSNET delays and airport operations; BTS T-
 ### Git tracking caveat
 
 The initial commit already tracks three HTML source documents at their historical paths and data/.DS_Store, plus root .DS_Store and README. No tracked blob reaches 50 MiB; the 243 MB CSV is not tracked. The historical paths were already absent in the working tree at the start of this request because of the earlier move, so Git reports three deletions. This setup neither staged those deletions nor removed files from the index. The new data/ ignore rule also hides the relocated untracked HTML files; review source-retention policy before a future commit. No tracked files were automatically untracked, no history was rewritten, and no commit or push was made.
+
+
+## Acquisition phase update — 19 December 2026
+
+Earlier local-absence statements are historical, not current availability. A completed July CSV (287485513 bytes) was located in Downloads and validated in place (634613 rows); no duplicate download or migration occurred. Newly acquired files include two public ORD operations reports, two populated historical advisory indexes, ORD GHCNh original station-year Parquet for 2023/2024, all-carrier domestic T-100 for Jan 2023/Jul 2024, and P-5.2 for 2023 Q1/2024 Q3, with original ZIPs/readmes/definitions preserved. [Execution details](acquisition_execution.md) and [registry assets](source_registry.json) provide current paths, sizes, hashes and exact scope.
+
+Equipment-related OPSNET delay rows remain unacquired; public view access redirects even in a normal session. FAA individual-flight/bulk access was not bypassed. All FAA/NOAA collection here is a bounded ORD access pilot, not national research coverage. Weather null/QC/time semantics and source-population comparability remain gaps. No records were cleaned, no estimates or causal labels were generated, and no commit or push was performed.

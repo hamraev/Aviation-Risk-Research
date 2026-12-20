@@ -16,12 +16,22 @@ Public flight outcomes and dated advisories support a preliminary event-study or
 
 This assessment is retained from the original research notes, not a model selection by the coding assistant. Students must independently assess feasibility and methodology.
 
-## Current progress
+## Initial setup progress (historical)
 
 - Existing January 2023 BTS CSV: 243337180 bytes, 538837 records, 110 columns, 31 reporting dates spanning the full expected month. All 21 requested fields are present; no malformed records or exact duplicate rows were detected by the implemented checks.
 - The extra unnamed column and observed missingness are retained and documented; data was not cleaned or reclassified. Technical profiling is not proof of research suitability.
 - Saved FAA and SEC HTML documents and BTS metadata remain unchanged at their current paths. No new data was downloaded or moved during this setup.
 - Python 3.12 environment, requested dependencies, source registry and synthetic-data tests are prepared. Detailed results and limitations are in [data quality](docs/data_quality.md).
+
+## Current acquisition status — 19 December 2026
+
+- July 2024 BTS was found in Downloads and validated in place: 634613 rows, 110 columns, all 31 dates; no redownload or relocation.
+- Acquired and technically checked: ORD public airport-operations reports for both pilot months; ORD NOAA GHCNh annual 2023/2024 Parquet and lossless-column month subsets; domestic All Carriers T-100 for January 2023/July 2024; Form 41 P-5.2 for 2023 Q1/2024 Q3.
+- Populated FAA advisory indexes are saved for 2023-01-11 and 2024-07-19. Historical accessibility is demonstrated for those dates, not all archive history.
+- Equipment-delay acquisition remains blocked: the public OPSNET Delays view redirects to the FAA portal. No credentials, guest-hidden bulk actions or access controls were bypassed.
+- [Acquisition execution and review](docs/acquisition_execution.md) contains scope, actual files/counts, blockers, manual steps and replay commands. [Source registry assets](docs/source_registry.json) retain per-file evidence; [new schema metadata](docs/acquired_schemas.json) accompanies the existing dictionary.
+
+ORD is a bounded engineering access test, not a research sample selected for the students. Raw sources/nulls/classifications are preserved. No statistical analysis, incident classification, commits or pushes were performed in this acquisition phase.
 
 ## Documentation
 
@@ -36,6 +46,7 @@ This assessment is retained from the original research notes, not a model select
 - [Repository inspection](docs/repository_files.json): recursively discovered project files, sizes and raw checksums; environments, Git internals and runtime logs are excluded.
 - [Machine-readable dictionary](docs/data_dictionary.json): all observed columns and source-supplied definitions.
 - [Execution record](docs/setup_execution.md): commands, test outcomes, blocked checks and acquisition handoff.
+- [Acquisition checklist](docs/data_acquisition.md) and [execution/review](docs/acquisition_execution.md): preserved original guidance and current acquisition outcomes.
 
 ## Repository structure
 
@@ -98,6 +109,8 @@ python -m scripts.validation.validate_bts \
 
 The default creates a new timestamped local output directory under `logs/validation/`. Exit codes: 0 = implemented checks completed without failing findings; 1 = technical findings requiring review; 2 = blocked/error. Existing report directories and raw files are never overwritten. A bounded-memory DuckDB database and spill directory are temporary scratch storage; no derived dataset is substituted for the source. See [execution record](docs/setup_execution.md) for exact commands used and [collection guide](docs/collection_guide.md) for acquisition procedures.
 
-## Outstanding data gaps
+## Initial data gaps (historical; see current acquisition status above)
 
 No completed July 2024 BTS CSV was found locally, so July validation could not run. OPSNET delays/operations, T-100, P-5.2, NOAA GHCNh, A4A benchmark files, GAO/OIG reports and ASRS exports are not locally acquired. FAA/SEC collections are incomplete. Download history is preserved but is not evidence of current browser activity. See the [inventory](docs/data_inventory.md) and source registry before acquiring more data. Students decide which sources are relevant; no original research analysis has been performed.
+
+The preceding absence statements describe the initial repository-only inspection. July and the bounded acquisition pilots are now available as documented above. Remaining gaps include actual equipment-delay rows, broader student-defined facility/station/date coverage, source-population/QC/timezone verification and the out-of-scope report/benchmark collections. July's external Downloads path still requires a separately reviewed migration plan for portability.

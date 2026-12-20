@@ -75,3 +75,54 @@ Technical outputs are JSON and JSONL under ignored logs/. The full registry and 
 ## Pilot downloads and checks
 
 Start with the [data acquisition checklist](data_acquisition.md) for source links, July validation, FAA exports, optional datasets and proxy checks.
+
+## Implemented acquisition tools — 19 December 2026
+
+Earlier statements that no downloader or NOAA file exists describe the initial scaffold. See [current execution/review](acquisition_execution.md) for observed successes, original source paths, scope and remaining equipment-delay blocker. No existing valid source was overwritten, moved or redownloaded.
+
+### Available commands
+
+Use the existing Python 3.12 environment and run modules from the repository root. Parameters are explicit: T-100 `--period` is a **month**, P-5.2 `--period` is a **quarter**, NOAA takes an official GHCNh station ID and year, OPSNET takes facilities and an expected month, and advisory queries take an ISO date. New log directories are required; downloaded raw files are reused after checks. Do not mistake an HTML landing page for a CSV/ZIP or a discovered URL for a successful transfer.
+
+```sh
+source .venv/bin/activate
+python -m scripts.download.bts_table --help
+python -m scripts.download.noaa_hourly --help
+python -m scripts.download.opsnet --help
+python -m scripts.download.faa_advisories --help
+python -m scripts.validation.validate_table --help
+python -m scripts.validation.validate_weather --help
+python -m scripts.validation.validate_opsnet_report --help
+```
+
+[The execution record](acquisition_execution.md#reproduction) provides the exact pilot acquisition commands, including safe rerun paths. The scripts record each successful source asset immediately and preserve failed-attempt history; a reused file retains its actual earlier retrieval date, or unknown if it was not established. Registry updates are atomic and file-locked on macOS/Linux. CSV/PSV parsing failures are not silently skipped. Failed partial transfers are not promoted as datasets.
+
+### Source-specific validation commands used
+
+```sh
+python -m scripts.validation.validate_table \
+  data/raw/bts/t100_2024_07/T_T100D_SEGMENT_ALL_CARRIER.csv \
+  --required YEAR --required MONTH --required ORIGIN --required DEST \
+  --required UNIQUE_CARRIER --required PASSENGERS --required DEPARTURES_PERFORMED \
+  --equals YEAR=2024 --equals MONTH=7 --nonnegative PASSENGERS \
+  --nonnegative DEPARTURES_PERFORMED --output logs/validation/t100-2024-07-rerun.json
+python -m scripts.validation.validate_table \
+  data/raw/bts/p52_2024_03/T_F41SCHEDULE_P52.csv \
+  --required YEAR --required QUARTER --equals YEAR=2024 --equals QUARTER=3 \
+  --output logs/validation/p52-2024-Q3-rerun.json
+python -m scripts.validation.validate_weather \
+  data/raw/noaa/GHCNh_USW00094846_2024.parquet \
+  --station USW00094846 --month 2024-07 \
+  --output-dir logs/validation/noaa-ORD-2024-rerun
+python -m scripts.validation.validate_opsnet_report \
+  data/raw/faa/OPSNET_operations_ORD_2024-07.html --month 2024-07 --facilities ORD \
+  --output logs/validation/opsnet-operations-ORD-2024-07-rerun.json
+```
+
+For the other pilot periods substitute the actual corresponding acquired file and year/month/quarter. A rerun report path must not already exist. Optional `--derived-dir` (weather) and `--derived` (operations) require new output paths; they preserve raw files and never overwrite prior artifacts. Source-clock hourly presence does not prove every weather variable is complete or suitable. Keep metadata/QC codes and source populations intact.
+
+For a newly validated file, create a manifest tied to its exact bytes and attach its JSON profile with `python -m scripts.utilities.acquisition_registry --dataset-id ID --manifest ACTUAL_MANIFEST.json --validation ACTUAL_REPORT.json`. These arguments are placeholders, not claims of additional acquired data. The utility checks the file checksum and validation checksum before promoting stage; do not fabricate provenance or successful results.
+
+### Equipment-delay manual fallback
+
+The public Delays route currently returns the FAA portal instead of rows. Follow the [step-by-step manual handoff](acquisition_execution.md#exact-manual-faa-delay-export-handoff), including authorized login only if offered, exact pilot date ranges, ORD selection and the distinction between Summary Data Download and Delay by Cause. Do not use the working operations report to assume permission for bulk or individual-flight delay data. No missing facility-day is treated as zero and no equipment category is converted into an incident label.

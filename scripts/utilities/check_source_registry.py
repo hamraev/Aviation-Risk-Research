@@ -28,6 +28,11 @@ def check_registry(entries):
         if entry['status'] in {'downloaded', 'schema_verified', 'quality_checked'}:
             if not entry['local_path'] or not Path(entry['local_path']).is_file():
                 raise ValueError(f'Acquired file missing: {entry["dataset_id"]}')
+        for asset in entry.get('assets', []):
+            if not asset.get('local_path') or not Path(asset['local_path']).is_file():
+                raise ValueError(f'Registered asset missing: {asset.get("local_path")}')
+            if asset.get('status') not in STATUSES:
+                raise ValueError('Invalid per-file acquisition status')
     return len(entries)
 
 

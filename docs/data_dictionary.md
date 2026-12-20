@@ -249,3 +249,12 @@ Inferred types describe values, not a cleaning instruction: identifiers and loca
 | 110 | (unnamed trailing column) | UNKNOWN_ALL_MISSING | Not supplied | 538837 | 100.000000 |
 
 The 110th column is unnamed and entirely empty; the supplied readme documents 109 fields. It has not been dropped. Candidate keys are not certified unique. CancellationCode mappings and conditional delay-cause missingness rules are not established by the supplied readme.
+
+
+## Newly acquired table schemas — 19 December 2026
+
+[acquired_schemas.json](acquired_schemas.json) records observed columns/types for both T-100 extracts, both P-5.2 extracts and both NOAA station-years. BTS official definitions are transcribed from each downloaded archive’s unmodified Documentation.csv; Term.csv is retained alongside it. T-100 has 45 original columns and P-5.2 has 63. No financial variables were estimated or reclassified.
+
+NOAA has 329 native Parquet columns including STATION, Station_name, DATE, calendar/time components, measurements and original measurement/quality/report/source flags. Units, sentinel meanings and timezone semantics are not inferred from names or converted here. Derived month files retain every original field and null.
+
+The FAA public operations Standard Report displays source_date, facility, itinerant_air_carrier, itinerant_air_taxi, itinerant_general_aviation, itinerant_military, itinerant_total, local_civil, local_military, local_total and total_operations. These are technical aliases for the observed table headers; every displayed string, including comma-formatted counts, is preserved in the derived Parquet. They are not asserted equivalent to BTS exposures or to all fields in the authenticated FAA download dictionary. No equipment-delay schema was verified against actual rows.
