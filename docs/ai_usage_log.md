@@ -33,3 +33,8 @@ Current execution evidence and limitations are recorded in [setup execution](set
 ## Local setup commit preparation — 19 December 2026
 
 At the user's request to proceed with the commit workflow, OpenAI Codex checked the configured Git author identity and reviewed the staged setup files. Historical data-path deletions were excluded from the setup commit by unstaging them; no raw files were changed or removed. Earlier no-commit statements describe the preceding setup phase. The new local commit records the environment, utilities, tests and documentation only; no push is authorized or performed. Student verification of research sources and interpretation remains pending, and this action introduces no research decisions.
+
+
+## 19 December 2026 — Acquisition planning
+
+ChatGPT checked the GitHub registry and public source documentation, added docs/data_acquisition.md and linked it in docs/collection_guide.md. Suggested a two-month technical pilot and candidate proxy checks for student review. No local datasets were downloaded, correlations tested, incidents classified or research results produced. Students must verify the original sources and independently decide scope and methodology.
