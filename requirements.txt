@@ -1,0 +1,9 @@
+# Python >=3.11; validated installed versions are recorded in requirements-lock.txt.
+pandas>=2.2,<4
+numpy>=1.26,<3
+duckdb>=1.4,<2
+pyarrow>=18,<30
+requests>=2.32,<3
+openpyxl>=3.1,<4
+pytest>=8,<10
+tqdm>=4.66,<5

@@ -1,0 +1,203 @@
+{
+  "inspected_at": "2026-12-20T00:43:29.072175+00:00",
+  "excluded_directories": [
+    ".git",
+    ".venv*",
+    "__pycache__",
+    ".pytest_cache",
+    "logs"
+  ],
+  "root": "/Users/gayrathamraev/Documents/Aviation Risk Research",
+  "files": [
+    {
+      "path": ".DS_Store",
+      "file_size_bytes": 8196,
+      "format": "no_extension"
+    },
+    {
+      "path": ".gitignore",
+      "file_size_bytes": 578,
+      "format": "no_extension"
+    },
+    {
+      "path": "AGENTS.md",
+      "file_size_bytes": 3424,
+      "format": "md"
+    },
+    {
+      "path": "README.md",
+      "file_size_bytes": 7159,
+      "format": "md"
+    },
+    {
+      "path": "pytest.ini",
+      "file_size_bytes": 42,
+      "format": "ini"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "file_size_bytes": 309,
+      "format": "txt"
+    },
+    {
+      "path": "requirements.txt",
+      "file_size_bytes": 209,
+      "format": "txt"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "file_size_bytes": 64,
+      "format": "json"
+    },
+    {
+      "path": "data/.DS_Store",
+      "file_size_bytes": 10244,
+      "format": "no_extension",
+      "sha256": "ee7213b49a0d221047c7a883442e9dacdedb23fd5809fbbadeae7ddf3cacfbe8"
+    },
+    {
+      "path": "data/interim/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "data/manual/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "data/processed/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "data/raw/bts/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1/On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2023_1.csv",
+      "file_size_bytes": 243337180,
+      "format": "csv",
+      "sha256": "3d26a67c290b5356c4fdbb5ec7412ed82eecd0a89084b431d5ee44c801482816"
+    },
+    {
+      "path": "data/raw/bts/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1/readme.html",
+      "file_size_bytes": 12152,
+      "format": "html",
+      "sha256": "0ba795b87d903d1b556ea93c19924cab0d240deb478e53a2f551b37ea6686867"
+    },
+    {
+      "path": "data/raw/faa/FAA_ATCSCC_2023-01-11_027.html",
+      "file_size_bytes": 9418,
+      "format": "html",
+      "sha256": "039d6f07f6b572cc778498e0604042fb4ca0886e096ed4d3da07651788118e14"
+    },
+    {
+      "path": "data/raw/noaa/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "data/raw/sec/SEC_Delta_8K_2024-08-08.html",
+      "file_size_bytes": 29788,
+      "format": "html",
+      "sha256": "a8fcc850d6b44100df7d4a159eb9a266a5fa038def6b84f7be4fa42315c3fd45"
+    },
+    {
+      "path": "docs/ai_usage_log.md",
+      "file_size_bytes": 4562,
+      "format": "md"
+    },
+    {
+      "path": "docs/collection_guide.md",
+      "file_size_bytes": 7983,
+      "format": "md"
+    },
+    {
+      "path": "docs/data_dictionary.json",
+      "file_size_bytes": 68329,
+      "format": "json"
+    },
+    {
+      "path": "docs/data_dictionary.md",
+      "file_size_bytes": 20208,
+      "format": "md"
+    },
+    {
+      "path": "docs/data_inventory.md",
+      "file_size_bytes": 10954,
+      "format": "md"
+    },
+    {
+      "path": "docs/data_quality.md",
+      "file_size_bytes": 5835,
+      "format": "md"
+    },
+    {
+      "path": "docs/research_questions.md",
+      "file_size_bytes": 910,
+      "format": "md"
+    },
+    {
+      "path": "docs/setup_execution.md",
+      "file_size_bytes": 8120,
+      "format": "md"
+    },
+    {
+      "path": "docs/source_registry.json",
+      "file_size_bytes": 11367,
+      "format": "json"
+    },
+    {
+      "path": "docs/source_registry_notes.md",
+      "file_size_bytes": 4338,
+      "format": "md"
+    },
+    {
+      "path": "notebooks/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "scripts/download/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "scripts/utilities/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "scripts/utilities/check_source_registry.py",
+      "file_size_bytes": 2007,
+      "format": "py"
+    },
+    {
+      "path": "scripts/utilities/inventory_repository.py",
+      "file_size_bytes": 2417,
+      "format": "py"
+    },
+    {
+      "path": "scripts/validation/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "scripts/validation/validate_bts.py",
+      "file_size_bytes": 15795,
+      "format": "py"
+    },
+    {
+      "path": "tests/.gitkeep",
+      "file_size_bytes": 0,
+      "format": "no_extension"
+    },
+    {
+      "path": "tests/test_registry.py",
+      "file_size_bytes": 693,
+      "format": "py"
+    },
+    {
+      "path": "tests/test_validate_bts.py",
+      "file_size_bytes": 5937,
+      "format": "py"
+    }
+  ]
+}

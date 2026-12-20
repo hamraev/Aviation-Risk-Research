@@ -1,27 +1,103 @@
-# Aviation Risk Research — data inventory
+# Aviation Risk Research
 
-Working research inventory, not a competition submission. Updated 19 December 2026.
+Data engineering support for the 2026–2027 Modeling the Future Challenge (MTFC). These technical working notes are not a competition submission. Updated 19 December 2026.
 
-## Feasibility
+## Project overview
+
+This project investigates aviation disruption outcomes around documented technology failures, using public flight outcomes, dated advisories and company disclosures. Data collection is preliminary. A read-only technical validation utility is implemented; no statistical analysis pipeline or model has been implemented.
+
+## Research objectives and student responsibilities
+
+Support reproducible acquisition, provenance tracking, variable documentation and technical validation for Aviation Systemic Technology Risk Research. Students independently determine research questions, methodology, causal interpretation, incident classifications and conclusions, and author all competition submissions. AI assistance here is limited to engineering, source discovery, technical documentation and educational support.
+
+## Current feasibility assessment
+
 Public flight outcomes and dated advisories support a preliminary event-study or disruption model, subject to inspecting the files, defining comparable controls and validating joins. They do not by themselves establish independent technology-failure frequency, incident loss, insurance claims or mitigation effectiveness. One failure can produce many notices and delayed flights.
 
-## Sources and status
-- BTS TranStats, Reporting Carrier On-Time Performance: https://www.transtats.bts.gov/ . Official download page inspected; January 2023 and July 2024 pre-zipped monthly files were started in Safari. Verify download completion and move them to data/ before analysis. These are flight outcomes, not technology-outage labels.
-- FAA ATCSCC Advisories Database: https://www.fly.faa.gov/ . The 11 January 2023 result list contains NOTAM-related notices. data/FAA_ATCSCC_2023-01-11_027.html is a saved example: it reports the NOTAM system down and replaces advisory 025. Notices are not independent incidents; historical completeness and bulk access remain to be checked.
-- FAA OPSNET delay detail: official ASPMHelp documentation describes aircraft ID for individual delay entries, duration, delay types and causes. Check export, definitions, coverage and whether causes identify a specific technology failure. https://www.aspm.faa.gov/aspmhelp/
+This assessment is retained from the original research notes, not a model selection by the coding assistant. Students must independently assess feasibility and methodology.
 
-## Still to verify or obtain
-- Incident register with distinct events, timestamps, affected systems, locations, providers and authoritative attribution.
-- FAA OPSNET summary delays and operations; BTS T-100 exposure; NOAA hourly weather; Form 41 and A4A cost benchmarks. These were candidates in the research chat, not yet inspected here.
-- Incident-specific financial losses, claims, passenger impacts, redundancy costs and mitigation results. Public completeness and access are unknown; seek official reports, operator records or insurer data as appropriate.
+## Current progress
 
-## Next checks
-Inspect the two BTS files and reporting coverage; document event windows from authoritative reports; align dates, time zones, carriers and airports; compare with suitable non-event periods and traffic/weather controls. Check missingness and duplicate advisories. Keep observed outcomes separate from modeled assumptions and estimates.
+- Existing January 2023 BTS CSV: 243337180 bytes, 538837 records, 110 columns, 31 reporting dates spanning the full expected month. All 21 requested fields are present; no malformed records or exact duplicate rows were detected by the implemented checks.
+- The extra unnamed column and observed missingness are retained and documented; data was not cleaned or reclassified. Technical profiling is not proof of research suitability.
+- Saved FAA and SEC HTML documents and BTS metadata remain unchanged at their current paths. No new data was downloaded or moved during this setup.
+- Python 3.12 environment, requested dependencies, source registry and synthetic-data tests are prepared. Detailed results and limitations are in [data quality](docs/data_quality.md).
 
-- SEC, Delta Air Lines Form 8-K (8 August 2024), saved as data/SEC_Delta_8K_2024-08-08.html. Source: https://www.sec.gov/Archives/edgar/data/27904/000168316824005369/delta_8k.htm. Delta reports about 7,000 cancellations over five days following the 19 July CrowdStrike-caused outage; estimated September-quarter revenue impact of $380m, non-fuel expense of $170m and a $50m fuel-expense reduction. It claims damages of at least $500m while pursuing legal claims. These are one company's estimates and claims, not a comprehensive incident-loss dataset or adjudicated recovery.
+## Documentation
 
-## Download and availability update
-- January 2023 BTS file completed and was moved into data/ as an extracted folder. It contains a 243.3 MB CSV and BTS readme.html. The readme lists flight date, carrier, flight number, tail, origin and destination, scheduled/actual times, delays, cancellation indicator and code, and broad delay categories. Quick Look did not finish loading. Verify coverage, missingness and actual values before modeling.
-- July 2024 BTS file is still downloading in Safari; move and inspect it when complete.
-- NOAA NCEI Global Hourly / Integrated Surface Database documentation describes hourly and synoptic observations including wind, visibility and precipitation, with data from more than 20,000 stations. This is a candidate weather control; station-to-airport matching, time alignment and missingness need checking. The page warned of a cloud migration affecting access, and its Launch Data Access link returned 404 during this check. No NOAA data was downloaded. Documentation: https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database
-- A spot check in VS Code displayed the January CSV header and early January 2023 rows with carrier, tail, flight and origin fields. This is not a completeness or linkage validation.
+- [Data inventory](docs/data_inventory.md): all original research notes, source status, download updates, SEC disclosures, missing datasets and limitations.
+- [Collection guide](docs/collection_guide.md): available collection guidance and storage workflow; unavailable earlier instructions are explicitly identified.
+- [Data dictionary](docs/data_dictionary.md): source-documented variable definitions; actual CSV schema remains to be validated.
+- [Data quality](docs/data_quality.md): available observations and pending missingness/validation checks.
+- [Research questions](docs/research_questions.md): proposed questions and evidence needs.
+- [AI usage log](docs/ai_usage_log.md): assistance history and verification limits.
+- [Assistant instructions](AGENTS.md): repository conventions and research-integrity rules.
+- [Source registry](docs/source_registry.json) and [status notes](docs/source_registry_notes.md): candidate sources, local acquisition evidence and unknown metadata.
+- [Repository inspection](docs/repository_files.json): recursively discovered project files, sizes and raw checksums; environments, Git internals and runtime logs are excluded.
+- [Machine-readable dictionary](docs/data_dictionary.json): all observed columns and source-supplied definitions.
+- [Execution record](docs/setup_execution.md): commands, test outcomes, blocked checks and acquisition handoff.
+
+## Repository structure
+
+```text
+Aviation-Risk-Research/
+├── README.md
+├── AGENTS.md
+├── .gitignore
+├── requirements.txt
+├── docs/
+│   ├── data_inventory.md
+│   ├── data_dictionary.md
+│   ├── collection_guide.md
+│   ├── data_quality.md
+│   ├── research_questions.md
+│   └── ai_usage_log.md
+├── data/
+│   ├── raw/
+│   │   ├── bts/
+│   │   ├── faa/
+│   │   ├── noaa/
+│   │   └── sec/
+│   ├── interim/
+│   ├── processed/
+│   └── manual/
+├── scripts/
+│   ├── download/
+│   ├── validation/
+│   └── utilities/
+├── notebooks/
+├── tests/
+└── logs/
+```
+
+The diagram is a logical layout; the existing local project folder has not been renamed. Empty directories use `.gitkeep` placeholders. Raw sources retain their contents; optional derived Parquet belongs in the interim/processed directories. All data and logs are Git-ignored. Already tracked historical source paths are reported in the inventory; no files were untracked automatically. No commit or push was made.
+
+## Environment setup
+
+Use Python 3.11 or newer. This setup was executed with Python 3.12.16. For a fresh clone without a virtual environment:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip check
+python -m pytest -q
+```
+
+Do not overwrite an existing environment blindly: inspect its version first. The automatically created Python 3.9 bootstrap environment was retained locally as `.venv-bootstrap-3.9/`, then a compatible `.venv/` was created. No global packages were installed. [requirements.txt](requirements.txt) lists requested dependencies; [requirements-lock.txt](requirements-lock.txt) captures the versions installed here, not a universal cross-platform lock.
+
+## Reproduce January validation
+
+From the repository root with the environment activated:
+
+```sh
+python -m scripts.validation.validate_bts \
+  'data/raw/bts/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1/On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2023_1.csv' \
+  --expected-month 2023-01
+```
+
+The default creates a new timestamped local output directory under `logs/validation/`. Exit codes: 0 = implemented checks completed without failing findings; 1 = technical findings requiring review; 2 = blocked/error. Existing report directories and raw files are never overwritten. A bounded-memory DuckDB database and spill directory are temporary scratch storage; no derived dataset is substituted for the source. See [execution record](docs/setup_execution.md) for exact commands used and [collection guide](docs/collection_guide.md) for acquisition procedures.
+
+## Outstanding data gaps
+
+No completed July 2024 BTS CSV was found locally, so July validation could not run. OPSNET delays/operations, T-100, P-5.2, NOAA GHCNh, A4A benchmark files, GAO/OIG reports and ASRS exports are not locally acquired. FAA/SEC collections are incomplete. Download history is preserved but is not evidence of current browser activity. See the [inventory](docs/data_inventory.md) and source registry before acquiring more data. Students decide which sources are relevant; no original research analysis has been performed.

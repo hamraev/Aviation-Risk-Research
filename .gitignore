@@ -1,0 +1,31 @@
+# All datasets and technical runtime outputs remain local.
+data/
+logs/
+
+# Keep CSV datasets local, regardless of filename case or location.
+*.[cC][sS][vV]
+
+# macOS metadata (already tracked files are not removed by this rule).
+.DS_Store
+
+# Python environments and generated caches.
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+*.parquet
+*.zip
+*.duckdb
+*.duckdb.wal
+
+# Generated datasets and runtime logs; retain directory placeholders.
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+logs/*
+!logs/.gitkeep
