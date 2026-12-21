@@ -103,3 +103,16 @@ T-100 actual YEAR/MONTH values and P-5.2 actual YEAR/QUARTER values match the re
 NOAA monthly subsets contain 1352 rows for January 2023 and 1118 for July 2024, retaining all 329 native fields. All 744 source-clock hour bins have observations in each month. This is not variable-level hourly completeness or proof that flags/sentinel values are acceptable. No timezone conversion, weather matching or missing-value filling was performed. FAA standard-report derivatives preserve 11 displayed cell strings, not the bulk-download dictionary.
 
 FAA equipment-delay validation is **not run**: no equipment rows were acquired because the public Delays view redirects to the FAA portal. Initial BTS search-form and CSV-sniffer adapter issues were corrected and regression-tested; they are not unresolved data-source blockers. See [manual steps and review](acquisition_execution.md).
+
+## Offline monthly BTS verification — 21 December 2026
+
+[Reproduction commands](collection_guide.md#monthly-bts-pilot--21-december-2026) · [source locations](data_coverage_audit.md). Both version-1 monthly profiles passed. Registered SHA-256 values matched before and after; July was read in Downloads. The unchanged validation rerun reused both receipts.
+
+| Month | Records | Distinct days | Fields | Missing requested fields | Malformed / exact duplicate rows | Temporary Parquet bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| 2023-01 | 538,837 | 31 | 110 | 0 | 0 / 0 | 20,796,937 |
+| 2024-07 | 634,613 | 31 | 110 | 0 | 0 / 0 | 26,469,049 |
+
+DuckDB read 1,173,450 rows from each combined representation. All calendar dates present, same ordered headers (including last unnamed position), no inferred type differences. No within-month mapping conflicts. Cross-month comparison flags nine airport IDs with different sequence IDs. These are review flags, not proof of errors or different airports; do not silently substitute either key. No reporting or IATA carrier mapping conflicts detected in observed nonempty pairs.
+
+Per-column empty counts matched both validation reports in aggregate for CSV and temporary Parquet. Each copy passed ordered batch equality on every field and row. Date, airline and origin filters passed on both representations. The technical receipts under `logs/validation/bts-monthly-v1/` contain missing counts and percentages and counts split by cancellation/diversion status. These groups do not establish why a value is absent. Retain the earlier documented diverted-flight exceptions; do not treat missing actual times for cancellations as automatic errors or zero delays. Comparison receipts are in `logs/bts_access/`. No research suitability or successful external joins implied.

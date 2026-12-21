@@ -69,7 +69,7 @@ def inspect_records(path: Path, delimiter: str = ',') -> dict:
 
 
 def profile(path: Path, expected_month: str, output: Path,
-            memory_limit: str = '512MB') -> dict:
+            memory_limit: str = '512MB', *, extra_checks=None) -> dict:
     """Write a JSON report and any rejected lines; never write to the source.
 
     Aggregates cover parser-accepted records only. Any malformed records are
@@ -90,7 +90,7 @@ def profile(path: Path, expected_month: str, output: Path,
               'python_version': sys.version.split()[0], 'duckdb_version': duckdb.__version__,
               'status': 'blocked', 'scope': 'technical validation only', 'errors': []}
     try:
-        _profile(path, output, report, expected, memory_limit)
+        _profile(path, output, report, expected, memory_limit, extra_checks)
     except Exception as exc:
         report['status'] = 'blocked'
         report['errors'].append(f'{type(exc).__name__}: {exc}')
@@ -103,7 +103,8 @@ def profile(path: Path, expected_month: str, output: Path,
     return report
 
 
-def _profile(path: Path, output: Path, report: dict, expected: set[str], memory: str) -> None:
+def _profile(path: Path, output: Path, report: dict, expected: set[str], memory: str,
+             extra_checks=None) -> None:
     audit = inspect_records(path)
     report['csv_audit'] = audit
     if not audit['complete']:
@@ -236,6 +237,8 @@ def _profile(path: Path, output: Path, report: dict, expected: set[str], memory:
                       or any(v['count'] for v in report['unexpected_field_values'].values())
                       or (coverage and (coverage['missing_dates'] or coverage['out_of_month_dates'] or coverage['invalid_date_values'])))
             report['status'] = 'issues_found' if failed else 'quality_checked'
+            if extra_checks is not None:
+                extra_checks(con, lookup, names, report)
         finally:
             con.close()
 

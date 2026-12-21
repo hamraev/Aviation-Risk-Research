@@ -46,7 +46,8 @@ def verify_format(path: Path, kind: str) -> None:
 
 
 def download(url: str, destination: Path, *, kind: str, expected_sha256: str | None = None,
-             max_bytes: int = 1024**3, session=None, method='GET', data=None) -> dict:
+             max_bytes: int = 1024**3, session=None, method='GET', data=None,
+             exact_url=False, expected_size=None, preflight=None) -> dict:
     """Reuse existing files before any network request; atomically publish new files.
 
     Formats and checksums provide transport/container checks only. CSV schemas
@@ -60,8 +61,15 @@ def download(url: str, destination: Path, *, kind: str, expected_sha256: str | N
         raise ValueError('Refuse a symlink destination')
     if max_bytes <= 0:
         raise ValueError('max_bytes must be positive')
+    def check(path):
+        if expected_size is not None and path.stat().st_size != expected_size:
+            raise ValueError('File size differs from source listing')
+        if preflight:
+            preflight(path)
+        verify_format(path, kind)
+
     if destination.exists():
-        verify_format(destination, kind)
+        check(destination)
         checksum = file_sha256(destination)
         if expected_sha256 and checksum != expected_sha256:
             raise ValueError('Existing file checksum differs; source was not overwritten')
@@ -78,7 +86,10 @@ def download(url: str, destination: Path, *, kind: str, expected_sha256: str | N
         client.headers.update({'User-Agent': 'AviationRiskResearch-DataAcquisition/1.0'})
     partial = None
     try:
-        with client.request(method, url, data=data, stream=True, timeout=(15, 60)) as response:
+        options = {'allow_redirects': False} if exact_url else {}
+        with client.request(method, url, data=data, stream=True, timeout=(15, 60), **options) as response:
+            if exact_url and response.url != url:
+                raise ValueError('Unexpected response URL')
             response.raise_for_status()
             if response.status_code != 200:
                 raise ValueError(f'Expected complete HTTP 200, got {response.status_code}')
@@ -98,7 +109,7 @@ def download(url: str, destination: Path, *, kind: str, expected_sha256: str | N
             length = response.headers.get('Content-Length')
             if length and not response.headers.get('Content-Encoding') and size != int(length):
                 raise ValueError('Incomplete response: Content-Length mismatch')
-            verify_format(partial, kind)
+            check(partial)
             checksum = file_sha256(partial)
             if expected_sha256 and checksum != expected_sha256:
                 raise ValueError('Downloaded checksum mismatch; partial retained')

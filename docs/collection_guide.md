@@ -126,3 +126,66 @@ For a newly validated file, create a manifest tied to its exact bytes and attach
 ### Equipment-delay manual fallback
 
 The public Delays route currently returns the FAA portal instead of rows. Follow the [step-by-step manual handoff](acquisition_execution.md#exact-manual-faa-delay-export-handoff), including authorized login only if offered, exact pilot date ranges, ORD selection and the distinction between Summary Data Download and Delay by Cause. Do not use the working operations report to assume permission for bulk or individual-flight delay data. No missing facility-day is treated as zero and no equipment category is converted into an incident label.
+
+## Monthly BTS pilot — 21 December 2026
+
+Run from the repository root with the existing isolated Python environment. These commands are offline. The default dry run inventories the eight candidates without creating files. Validation reads selected originals and writes new receipts only as needed, plus a new comparison log. Inspection never downloads or automatically validates.
+
+```sh
+source .venv/bin/activate
+python -m scripts.download.bts_months --dry-run
+python -m scripts.utilities.check_source_registry
+python -m scripts.utilities.bts_access validate --months 2023-01 2024-07
+python -m scripts.utilities.bts_access inspect --months 2023-01 2024-07 --schema --missing
+python -m pytest -q
+BTS_VERIFY_LOCAL=1 python -m pytest -q
+```
+
+The last command opts into both local pilots and temporary Parquet comparisons. Sources and original locations are in the [coverage audit](data_coverage_audit.md); July stays in Downloads. If authorized to read an alternate identical copy, add `--july-path "/absolute/path/to/file.csv"` to each access invocation. This checks the registered digest without changing the registry. The standalone registry check still expects the original paths.
+
+### Inspect or export a chosen subset
+
+Examples illustrate syntax, not recommended research scope. Only the export and parquet commands below create retained data files. Use a fresh output name. Add `--csv-only` on inspect/export to ignore caches. Repeat --airport or --airline for additional values. Airport role defaults to either; airline field defaults to Reporting_Airline. Date endpoints are inclusive.
+
+```sh
+python -m scripts.utilities.bts_access inspect --months 2023-01 --start 2023-01-01 --end 2023-01-02 --airline AA --airport ORD --role origin --missing
+python -m scripts.utilities.bts_access parquet --months 2023-01
+python -m scripts.utilities.bts_access export --months 2023-01 --airport ORD --output data/processed/ord-example.csv
+```
+
+```python
+from scripts.utilities import bts_access as bts
+
+with bts.load_months(["2023-01", "2024-07"]) as flights:
+    print(bts.inspect_schema(flights))
+    selected = bts.filter_dates(flights, "2023-01-01", "2023-01-02")
+    selected = bts.filter_airlines(selected, ["AA"], field="Reporting_Airline")
+    selected = bts.filter_airports(selected, ["ORD"], role="origin")
+    print(bts.inspect_missing(selected))
+    # Optional: bts.export_subset(selected, "data/processed/new-example.parquet")
+```
+
+Use lists of strings. Other airline keys: DOT_ID_Reporting_Airline or IATA_CODE_Reporting_Airline. Consume the lazy DuckDB relation inside the context. All original fields stay text, including leading zeros and empty strings. The trailing blank header is exposed as __unnamed_110 in the pilots. Schema names, inferred types and missingness are documented separately in each receipt. Exports preserve aliases, not original CSV quoting. Cache creation checks ordered cell equality before publishing under `data/interim/bts/`. An invalid cache falls back to CSV; conversion will not replace it. Subset logs and comparisons are under `logs/bts_access/`.
+
+### Optional later acquisition — only after individual approval
+
+The [default configuration](../config/bts_months.json) keeps every candidate false. Use a fresh temporary configuration for a single approved month; this example uses November 2022. Replace the month with another allowed key as needed. Missing keys are disabled. Inspect the dry run before executing the separate live command in the same shell.
+
+```sh
+month=2022-11
+cfg_dir=$(mktemp -d)
+printf '{"enabled":{"%s":true}}\n' "$month" > "$cfg_dir/month.json"
+python -m scripts.download.bts_months --config "$cfg_dir/month.json" --months "$month" --dry-run
+```
+
+**Live, not part of verification:**
+
+```sh
+python -m scripts.download.bts_months --config "$cfg_dir/month.json" --months "$month" --fetch
+python -m scripts.utilities.check_source_registry
+python -m scripts.utilities.bts_access validate --months "$month" 2023-01 2024-07
+```
+
+Only configured and explicitly named candidates can transfer. No live network is needed for verified local reuse. New archives use the exact HTTPS [PREZIP listing](https://www.transtats.bts.gov/PREZIP/), listed byte count, bounded GET retries, 1 GiB expanded limit, 32 members and 2 GiB reserve. Allow roughly 6 GB free before all eight, plus any retained exports. Local SHA-256 fingerprints detect changes; they are not publisher signatures. A changed registered file, ambiguous local copy, failed profile or incomplete extraction needs review, not deletion or overwriting. Inspect `logs/acquisition/bts-*/attempt.json`, [registry assets](source_registry.json) and `logs/validation/bts-monthly-v1/`. Acquisition records original assets separately from quality checks. Do not count an archive as a validated table.
+
+For manual documentation, copy the [blank evidence template](incident_evidence_template.md) to ignored local manual storage. Students independently verify sources and record uncertainty. No incident data is provided.

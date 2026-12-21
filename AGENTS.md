@@ -20,11 +20,7 @@
 - Run checks appropriate to each change and document commands, outcomes and remaining gaps. No analysis pipeline or test suite exists yet.
 - Do not overwrite raw files or publish remote changes without user authorization.
 
-## MTFC academic-integrity boundary
 
-- This repository supports student work for the 2026–2027 Modeling the Future Challenge. AI work is limited to authorized programming, debugging, data-source discovery, technical documentation and educational support.
-- Do not conduct original competition research, select models or conclusions, determine causality, classify historical incidents, write submission text, create submission visuals or synthesize external research for submission.
-- Students independently verify sources and data, choose methodology, interpret findings and author submissions. AI-produced technical checks do not substitute for student verification.
 - Do not commit, push, untrack files, migrate raw data or redownload existing valid files automatically. Identify references and propose a migration plan before any future move.
 - Use Python 3.11+ in an isolated environment. Prefer disk-backed DuckDB for large CSV audits. Preserve raw fields; Parquet is optional derived storage, never a replacement for raw evidence.
 - Keep technical reports under ignored logs/. A completed quality check is not a claim that data is fit for a research purpose.

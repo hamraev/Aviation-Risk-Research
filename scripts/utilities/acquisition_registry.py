@@ -30,6 +30,23 @@ def _save(path, entries):
 
 
 @locked
+def ensure_month(month, source, url, *, registry=Path('docs/source_registry.json')):
+    """Initialize a per-month BTS entry once, without replacing any evidence."""
+    key = 'bts_ontime_' + month.replace('-', '_')
+    entries = json.loads(registry.read_text())
+    if not any(row['dataset_id'] == key for row in entries):
+        entries.append(dict(dataset_id=key, dataset_name=f'BTS Reporting Carrier On-Time Performance — {month}',
+                            source_organization='BTS', source_url=source, download_url=url,
+                            access_method='Public PREZIP archive', historical_coverage=month,
+                            granularity='Flight-level', local_path=None, file_size_bytes=None,
+                            record_count=None, column_count=None, download_date=None,
+                            validation_date=None, checksum=None, status='identified',
+                            limitations='Awaiting acquisition and validation'))
+        _save(registry, entries)
+    return key
+
+
+@locked
 def record_asset(dataset_id, manifest, *, validation=None, limitations=None,
                  registry=Path('docs/source_registry.json'), documentation=Path('docs/data_acquisition.md')):
     path = Path(manifest['local_path'])
