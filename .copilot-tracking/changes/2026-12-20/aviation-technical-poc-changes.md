@@ -26,3 +26,9 @@ docs/{incident_evidence_template,collection_guide,data_quality,ai_usage_log}.md 
 ### P01 — Complete
 
 All five items verified offline. No source registry changes or retained pilot cache. No live transfer test by request. No implementation blockers; review airport sequence flags before linkage.
+
+### P01-T01–T05 · approved live extension, 21 December 2026
+
+User authorized eight candidates only. Disk preflight: 778 GiB free. Start with dry run and one verified month; preserve both existing CSVs.
+
+P01 extension complete: [approved configuration](../../../config/bts_months_approved.json), registry and acquisition history, inventory, guide, quality notes and AI log. Eight sequential live fetches passed; ten validated CSVs, 5,782,548 records, ten equivalent Parquet copies. All 34 registry assets matched local checksums and sizes. Nine airport sequence flags retained. Tests: 56 passed, zero failures. [Reproduction](../../../docs/collection_guide.md#approved-ten-month-run--21-december-2026). No code or plan changes.

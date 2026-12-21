@@ -189,3 +189,18 @@ python -m scripts.utilities.bts_access validate --months "$month" 2023-01 2024-0
 Only configured and explicitly named candidates can transfer. No live network is needed for verified local reuse. New archives use the exact HTTPS [PREZIP listing](https://www.transtats.bts.gov/PREZIP/), listed byte count, bounded GET retries, 1 GiB expanded limit, 32 members and 2 GiB reserve. Allow roughly 6 GB free before all eight, plus any retained exports. Local SHA-256 fingerprints detect changes; they are not publisher signatures. A changed registered file, ambiguous local copy, failed profile or incomplete extraction needs review, not deletion or overwriting. Inspect `logs/acquisition/bts-*/attempt.json`, [registry assets](source_registry.json) and `logs/validation/bts-monthly-v1/`. Acquisition records original assets separately from quality checks. Do not count an archive as a validated table.
 
 For manual documentation, copy the [blank evidence template](incident_evidence_template.md) to ignored local manual storage. Students independently verify sources and record uncertainty. No incident data is provided.
+
+## Approved ten-month run — 21 December 2026
+
+The [approved configuration](../config/bts_months_approved.json) enables eight candidates; the default remains disabled. All are now acquired. Recheck offline from the repository root:
+
+```sh
+source .venv/bin/activate
+python -m scripts.download.bts_months --config config/bts_months_approved.json --dry-run
+python -m scripts.utilities.bts_access validate --months 2022-11 2022-12 2023-01 2023-02 2023-03 2024-05 2024-06 2024-07 2024-08 2024-09
+python -m scripts.utilities.bts_access parquet --months 2022-11 2022-12 2023-01 2023-02 2023-03 2024-05 2024-06 2024-07 2024-08 2024-09
+python -m scripts.utilities.check_source_registry
+BTS_VERIFY_LOCAL=1 python -m pytest -q
+```
+
+The original live calls after disk preflight and dry run used the same approved configuration with `--fetch --months 2022-11` first, then `--fetch --months 2022-12 2023-02 2023-03 2024-05 2024-06 2024-08 2024-09` sequentially. No fetch needed to verify existing files. The registry checker checks schema and paths; separately compare each unique local_path (including assets) against its file_size_bytes and SHA-256. The earlier two-month smoke test remains bounded to January and July; the ten-month receipts are separate.

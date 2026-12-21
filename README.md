@@ -23,7 +23,11 @@ This assessment is retained from the original research notes, not a model select
 - Saved FAA and SEC HTML documents and BTS metadata remain unchanged at their current paths. No new data was downloaded or moved during this setup.
 - Python 3.12 environment, requested dependencies, source registry and synthetic-data tests are prepared. Detailed results and limitations are in [data quality](docs/data_quality.md).
 
-## Current acquisition status — 19 December 2026
+## Current acquisition status — 21 December 2026
+
+Ten technically validated BTS reporting-carrier months cover November 2022–March 2023 and May–September 2024. All have verified local Parquet copies. July 2024 remains in Downloads. See [inventory](docs/data_inventory.md), [quality and airport sequence notes](docs/data_quality.md#ten-month-bts-verification--21-december-2026) and [offline commands](docs/collection_guide.md#approved-ten-month-run--21-december-2026). This extends flight coverage only.
+
+## Earlier acquisition status — 19 December 2026
 
 - July 2024 BTS was found in Downloads and validated in place: 634613 rows, 110 columns, all 31 dates; no redownload or relocation.
 - Acquired and technically checked: ORD public airport-operations reports for both pilot months; ORD NOAA GHCNh annual 2023/2024 Parquet and lossless-column month subsets; domestic All Carriers T-100 for January 2023/July 2024; Form 41 P-5.2 for 2023 Q1/2024 Q3.
