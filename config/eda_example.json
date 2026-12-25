@@ -1,0 +1,31 @@
+{
+  "title": "Synthetic motor portfolio",
+  "input": "reports/eda/portfolio.parquet",
+  "target": "claim_rate",
+  "target_type": "rate",
+  "features": ["vehicle_age", "driver_age", "territory", "annual_mileage", "is_renewal"],
+  "exposure": "exposure",
+  "numerator": "claim_count",
+  "date": "observation_date",
+  "observation_unit": "Policy term",
+  "group_by": ["is_renewal"],
+  "event_id": "event_id",
+  "categorical": ["territory"],
+  "binary": ["is_renewal"],
+  "excluded": ["policy_id"],
+  "bins": {
+    "vehicle_age": [0, 3, 7, 12, 20, 50],
+    "driver_age": "width"
+  },
+  "quantile_bins": 8,
+  "missing": "separate",
+  "min_exposure": 100,
+  "correlation_threshold": 0.9,
+  "availability": {},
+  "periods": {
+    "Early 2025": ["2025-01-01", "2025-05-31"],
+    "Late 2025": ["2025-07-01", "2025-12-31"]
+  },
+  "output": "reports/eda/synthetic_demo.html",
+  "summary_csv": "reports/eda/synthetic_feature_summary.csv"
+}

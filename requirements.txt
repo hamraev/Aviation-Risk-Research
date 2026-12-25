@@ -7,3 +7,7 @@ requests>=2.32,<3
 openpyxl>=3.1,<4
 pytest>=8,<10
 tqdm>=4.66,<5
+# Educational plots and the local Jupyter kernel
+matplotlib>=3.8,<4
+ipykernel>=6.29,<8
+plotly>=6,<8

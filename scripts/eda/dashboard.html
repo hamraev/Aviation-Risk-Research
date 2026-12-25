@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldbook · One-way analysis</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f4f6f8;--card:white;--ink:#152d3b;--sub:#516777;--line:#dae3e8;--teal:#006c64;--wash:#e2f3ef;--orange:#b54d20; margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,sans-serif}
+body.dark{color-scheme:dark;--card:#172932;--bg:#0d1c23;--ink:#effafa;--sub:#b1c5d1;--line:#324853;--teal:#6edacc;--wash:#1e413e;--orange:#ffac79}
+header{background:#112f3e;color:white;display:flex;align-items:center;padding:16px 4%;gap:18px}header strong{letter-spacing:-.5px;font-size:21px}header span{color:#a6c4cc;border-left:1px solid #52727e;padding-left:18px}header button{margin-left:auto;background:#244758;color:white;border-color:#52727e}
+main{width:min(1440px,94%);margin:26px auto 90px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.1px;line-height:1.25}h2{font-size:21px;letter-spacing:-.45px}h3{font-size:16px}small,.muted{color:var(--sub)}.tag{font-weight:700;color:var(--teal);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+button,input,select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:7px;background:var(--card);padding:8px 13px;max-width:100%}button,select,summary,th{cursor:pointer}button:hover,button.active{background:var(--wash);color:var(--teal)}nav,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav{margin:22px 0;gap:5px;border-bottom:1px solid var(--line)}nav button{background:none;border:0;border-radius:0;padding:12px 18px;border-bottom:3px solid transparent;font-weight:600}nav .active{border-color:var(--teal)}
+.panel,details,.stat{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:20px}
+.stats,.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr))}.stats{grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));margin:18px 0}.stat{margin:0;padding:14px 18px}.stat b{display:block;font-size:24px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat:first-child{border-top:3px solid var(--teal)}
+summary{font-weight:650;font-size:16px;overflow-wrap:anywhere}summary::marker{color:var(--teal)}details[open]>summary{margin-bottom:14px}.pill{display:inline-block;background:var(--wash);color:var(--teal);padding:3px 9px;border-radius:5px;font-size:12px;margin-left:10px}
+.alert{border-left:3px solid var(--orange);padding:6px 13px;margin:9px 0;color:var(--sub)}.scroll{overflow:auto;max-height:460px;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;padding:10px 13px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:600}th,th:first-child{background:var(--bg);position:sticky;top:0;z-index:2;color:var(--sub);font-weight:600}th:first-child{z-index:3}tr:hover td{background:var(--wash)}td.long{white-space:normal;min-width:270px;text-align:left}.plot{height:340px;min-width:0}.spread{justify-content:space-between}.download{color:var(--teal);font-weight:600;font-size:13px}.filters{position:sticky;top:0;background:var(--bg);z-index:5;padding:10px 0}.filters input{flex:1}ul{padding-left:20px}.compact{display:flex;gap:8px 22px;flex-wrap:wrap;padding:8px 0}.compact span{color:var(--sub)}.compact b{color:var(--ink)}.grid>div{min-width:0}.link{padding:0;color:var(--teal);border:0;text-decoration:underline;background:none}.flag{color:var(--orange);font-weight:700}
+@media(max-width:680px){header span{display:none}.panel,details{padding:12px}nav button{font-size:13px;padding:9px}.stats{grid-template-columns:1fr 1fr}.stat{padding:10px}.stat b{font-size:19px}.filters input{flex-basis:100%}.plot{height:300px}}
+</style>
+<script>__PLOTLY_JS__</script>
+<header><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 26V16h6v10zm9 0V3h6v23zm9 0V9h6v17z" fill="#79daca"/></svg><strong>Fieldbook</strong><span>One-way analysis &nbsp; / &nbsp; Local report</span><button id="theme">Dark mode</button></header>
+<main><div class="tag">Exploratory profile</div><h1 id="title"></h1><p class="muted" id="subtitle"></p><div id="stats" class="stats"></div>
+<nav><button data-page="overview">Overview</button><button data-page="features">Feature explorer</button><button data-page="associations">Associations</button><button data-page="stability">Time & stability</button></nav>
+<div id="page"></div></main>
+<script id="payload" type="application/json">__DATA_JSON__</script>
+<script>
+const D=JSON.parse(document.getElementById('payload').textContent), T=D.target, $=id=>document.getElementById(id), page=$('page')
+const E=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const fmt=v=>v==null?'—':typeof v==='number'?v.toLocaleString('en-US',{maximumSignificantDigits:6}):String(v)
+const label=k=>k.replaceAll('_',' ').replace(' pct',' %')
+const kv=o=>'<div class="compact">'+Object.entries(o).map(([k,v])=>'<span>'+E(label(k))+' <b>'+E(fmt(v))+'</b></span>').join('')+'</div>'
+const notes=a=>a.length?'<div class="alert">'+a.map(E).join('<br>')+'</div>':''
+const stat=(k,v)=>'<div class="stat"><span class="muted">'+E(k)+'</span><b>'+E(fmt(v))+'</b></div>'
+const xkey=D.exposure?'Exposure':'Eligible rows', metric=T.type==='rate'?'Observed rate':D.exposure?'Weighted mean':'Target mean'
+$('title').textContent=D.title
+if(Object.keys(D.aviation_targets||{}).length){
+ const links=document.createElement('div')
+ links.className='row panel'
+ links.textContent='BTS · All flights, not outage events · Switch outcome: '
+ for(const [key,name] of Object.entries(D.aviation_targets)){
+   const item=document.createElement(key===T.name?'strong':'a')
+   item.textContent=name
+   if(key!==T.name){item.href='aviation_'+encodeURIComponent(key)+'.html';item.style.color='inherit'}
+   links.append(item)
+ }
+ $('subtitle').after(links)
+}
+$('subtitle').textContent='Target: '+T.name+'  ·  '+T.type+'  /  Unit: '+D.unit+'  /  Exposure: '+(D.exposure||'None specified')
+$('stats').innerHTML=stat('Observations',D.rows)+stat(xkey,T.profile.exposure)+stat(metric,T.profile.overall_rate)+stat('Target missing',fmt(T.profile.missing_pct)+'%')+stat('Features',D.features.length)
+let current='overview', selected=0
+function table(host,rows,name,links=false){
+ if(!rows.length){host.textContent='No eligible groups.';return}
+ const keys=[...new Set(rows.flatMap(Object.keys))], data=rows.slice()
+ host.innerHTML='<div class="row spread"><small>'+rows.length+' rows · Select a heading to sort</small><button class="download">Download CSV ↓</button></div><div class="scroll"><table><thead><tr>'+keys.map(k=>'<th tabindex="0">'+E(label(k))+' ↕</th>').join('')+'</tr></thead><tbody></tbody></table></div>'
+ function paint(){
+ host.querySelector('tbody').innerHTML=data.map(r=>'<tr>'+keys.map(k=>'<td class="'+(k==='warnings'?'long':r[k]===true?'flag':'')+'">'+(links&&k==='feature'?'<button class="link" data-index="'+D.features.findIndex(f=>f.name===r[k])+'">'+E(r[k])+'</button>':E(fmt(r[k])))+'</td>').join('')+'</tr>').join('')
+ host.querySelectorAll('.link').forEach(b=>b.onclick=()=>{selected=+b.dataset.index;show('features');$('cards').children[selected].scrollIntoView({block:'center'})})
+ }
+ paint()
+ host.querySelectorAll('th').forEach((th,i)=>{
+ let direction=1,k=keys[i]
+ th.onclick=()=>{data.sort((a,b)=>a[k]==null?1:b[k]==null?-1:direction*(typeof a[k]==='string'?a[k].localeCompare(b[k]):a[k]-b[k]));th.textContent=label(k)+(direction===1?' ↑':' ↓');direction*=-1;paint()}
+ th.onkeydown=e=>{if(e.key==='Enter')th.click()}
+ })
+ host.querySelector('button.download').onclick=()=>{
+ const csv=v=>'"'+(typeof v==='string'&&/^[\s]*[=+@-]/.test(v)?"'":"")+String(v??'').replaceAll('"','""')+'"'
+ const url=URL.createObjectURL(new Blob([[keys,...data.map(r=>keys.map(k=>r[k]))].map(r=>r.map(csv).join(',')).join('\r\n')],{type:'text/csv'}))
+ const a=document.createElement('a');a.href=url;a.download=name.replace(/[^a-z0-9_-]/gi,'_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ }
+}
+const chart=(id,title)=>'<div><h3>'+E(title)+'</h3><div class="plot" id="'+id+'"></div></div>'
+function plot(id,traces,layout={}){
+ const style=getComputedStyle(document.body),color=k=>style.getPropertyValue(k)
+ const axis={gridcolor:color('--line'),automargin:true,zeroline:false}
+ Plotly.newPlot($(id),traces,{paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:{family:'system-ui',color:color('--sub'),size:11},colorway:['#239d93','#ec824d','#6471b6','#af8e31','#d05d87','#6d9a50'],margin:{l:48,r:22,b:48,t:12},legend:{orientation:'h',y:-.24},...layout,xaxis:{...axis,...layout.xaxis},yaxis:{...axis,...layout.yaxis}},{responsive:true,displaylogo:false,modeBarButtonsToRemove:['sendDataToCloud']})
+}
+function dist(f,id){
+ const h=f.histogram,p=f.profile
+ if(!h.length)return
+ const knots=f.ecdf
+ plot(id+'hist',[{type:'bar',x:h.map(r=>(r.lower+r.upper)/2),y:h.map(r=>r.count),customdata:h.map(r=>[r.lower,r.upper]),hovertemplate:'%{customdata[0]:.4g} – %{customdata[1]:.4g}<br>%{y:,} rows<extra></extra>'}],{bargap:.03})
+ plot(id+'cdf',[{x:knots.map(k=>k.endpoint),y:knots.map(k=>k.fraction),mode:'lines+markers',line:{shape:'hv'},hovertemplate:'≤ %{x:.5g}<br>%{y:.2%}<extra></extra>'}],{yaxis:{tickformat:'.0%'}})
+ plot(id+'box',[{type:'box',x:[E(f.name)],q1:[p.p25],median:[p.median],q3:[p.p75],lowerfence:[p.minimum],upperfence:[p.maximum],boxpoints:false}])
+}
+function distHTML(id){return '<div class="grid">'+chart(id+'hist','Histogram · records')+chart(id+'box','Boxplot · min to max')+chart(id+'cdf','ECDF · up to 200 endpoints')+'</div>'}
+function overview(){
+ page.innerHTML='<div class="panel"><div class="row spread"><h2>Target distribution</h2><span class="pill">'+E(T.name)+'</span></div>'+ (T.type==='rate'?'<p class="muted">Distribution of row ratios. Portfolio and group rates use summed components.</p>':'')+distHTML('target')+kv(T.profile)+'</div><div class="panel"><h2>Feature summary</h2><p class="muted">Select a feature to explore its groups. Dashes mark undefined or inapplicable measures. No composite ranking.</p><div id="summary"></div></div><div class="panel"><h2>Reading the report</h2>'+notes(D.warnings)+'</div>'
+ dist(T,'target');table($('summary'),D.summary,'feature_summary',true)
+}
+function detail(f,i,host){
+ const id='f'+i, g=f.groups, x=g.map(r=>E(r.group)), numeric=f.type==='numeric'
+ host.innerHTML=(f.hypothesis?notes(['Hypothesis, not a result · '+f.hypothesis]):'')+kv(f.profile)+kv(f.metrics)+notes(f.warnings)+(f.binary_difference!=null?kv({absolute_difference:f.binary_difference,relative_difference:f.binary_relative_difference}):'')+
+ chart(id+'rate',xkey+' and '+metric.toLowerCase())+'<p class="muted">Empirical relativities compare each group with the portfolio, not fitted model coefficients. Relative differences are fractions.</p><div id="'+id+'table"></div>'+
+ '<div class="grid">'+chart(id+'boxes','Target by group · min to max')+(numeric?chart(id+'scatter','Target vs feature · 36 × 36 count grid'+(f.sampled_rows!=null?' · sampled n='+fmt(f.sampled_rows):'')):chart(id+'count','Group size · records'))+'</div>'+
+ (numeric?distHTML(id):'')+(f.strata?'<details><summary>Strata · '+E(D.group_by.join(', '))+'</summary><div id="'+id+'strata"></div></details>':'')
+ const trace={x,y:g.map(r=>r.rate),yaxis:'y2',name:metric,mode:'lines+markers',line:{width:3},connectgaps:false}
+ if(g.some(r=>r.upper_ci!=null))trace.error_y={type:'data',symmetric:false,array:g.map(r=>r.upper_ci==null?null:r.upper_ci-r.rate),arrayminus:g.map(r=>r.lower_ci==null?null:r.rate-r.lower_ci),visible:true}
+ plot(id+'rate',[{type:'bar',x,y:g.map(r=>r.exposure),name:xkey,opacity:.7},trace,{x,y:g.map(r=>r.overall_rate),yaxis:'y2',name:'Overall',mode:'lines',line:{dash:'dash'}}],{hovermode:'x unified',xaxis:{type:'category'},yaxis:{title:{text:xkey}},yaxis2:{overlaying:'y',side:'right',showgrid:false,automargin:true,title:{text:metric}}})
+ table($(id+'table'),g,f.name+'_groups')
+ if(f.strata)table($(id+'strata'),f.strata,f.name+'_strata')
+ plot(id+'boxes',[{type:'box',x,q1:g.map(r=>r.p25),median:g.map(r=>r.median),q3:g.map(r=>r.p75),lowerfence:g.map(r=>r.minimum),upperfence:g.map(r=>r.maximum),boxpoints:false}],{xaxis:{type:'category'}})
+ if(numeric){
+ const s=f.scatter
+ plot(id+'scatter',[{mode:'markers',x:s.map(r=>r.x),y:s.map(r=>r.y),customdata:s.map(r=>r.count),marker:{size:s.map(r=>5+Math.log1p(r.count)*2),opacity:.8,color:s.map(r=>Math.log1p(r.count)),colorscale:'Viridis'},hovertemplate:'Cell center %{x:.4g}, %{y:.4g}<br>%{customdata:,} rows<extra></extra>'}],{xaxis:{title:{text:E(f.name)}},yaxis:{title:{text:E(T.name)}}})
+ dist(f,id)
+ }else plot(id+'count',[{type:'bar',x,y:g.map(r=>r.records)}],{xaxis:{type:'category'}})
+}
+function explorer(){
+ page.innerHTML='<div class="filters row"><input id="search" aria-label="Search features" placeholder="Search features…"><select id="typeFilter" aria-label="Feature type"><option value="">All types</option><option>numeric</option><option>categorical</option><option>binary</option></select><small id="matches"></small></div><div id="cards"></div>'
+ D.features.forEach((f,i)=>{
+ const d=document.createElement('details');d.className='feature'; d.innerHTML='<summary>'+E(f.name)+' <span class="pill">'+f.type+'</span> <small> · '+fmt(f.profile.distinct)+' distinct · '+fmt(f.profile.missing_pct)+'% missing</small></summary><div></div>'
+ $('cards').append(d)
+ d.ontoggle=()=>{if(d.open){selected=i;if(!d.lastChild.childElementCount)detail(f,i,d.lastChild);else d.querySelectorAll('.js-plotly-plot').forEach(el=>Plotly.Plots.resize(el))}}
+ d.open=i===selected
+ })
+ function filter(){let n=0;Array.from($('cards').children).forEach((d,i)=>{const f=D.features[i];d.hidden=!f.name.toLowerCase().includes($('search').value.toLowerCase())||!!($('typeFilter').value&&f.type!==$('typeFilter').value);if(!d.hidden)n++});$('matches').textContent=n+' matching'}
+ $('search').oninput=$('typeFilter').onchange=filter;filter()
+}
+function associations(){
+ page.innerHTML='<div class="panel"><h2>Feature-to-feature associations</h2><select aria-label="Association matrix" id="matrix"><option value="pearson">Pearson · numeric</option><option value="spearman">Spearman · ranks</option><option value="cramers_v">Cramér’s V · categories</option><option value="eta">Correlation ratio · mixed</option></select><div class="plot" id="heat"></div><p class="muted">Blank cells are not applicable or undefined. Mixed η uses the categorical variable as the grouping. Pairwise complete observations only.</p></div><div class="panel"><h2>Feature vs target</h2><p>Mutual information uses fixed report bins (nats). Association is Cramér’s V for two categories or η for mixed types. Unweighted row associations are omitted for rates.</p><div id="assocTable"></div></div>'
+ const redraw=()=>{
+ const key=$('matrix').value,m=D.matrices[key],labels=m.labels.map(E),signed=['pearson','spearman'].includes(key)
+ $('heat').style.height=Math.max(400,labels.length*32)+'px'
+ plot('heat',[{type:'heatmap',x:labels,y:labels,z:m.values,zmin:signed?-1:0,zmax:1,colorscale:signed?[[0,'#c55b30'],[.5,'#f2f3ed'],[1,'#007367']]:[[0,'#eef7f6'],[1,'#007367']],hoverongaps:false,texttemplate:'%{z:.2f}',xgap:2,ygap:2}],{yaxis:{autorange:'reversed',type:'category'},xaxis:{type:'category'}})
+ }
+ $('matrix').onchange=redraw;redraw();table($('assocTable'),D.summary,'associations',true)
+}
+function stability(){
+ const vars=[T,...D.features]
+ if(!T.monthly.length){page.innerHTML='<p class="panel">No dated observations. Supply a date column to enable monthly comparisons.</p>';return}
+ page.innerHTML='<div class="panel"><h2>Monthly stability</h2><div class="row"><select id="field" aria-label="Temporal variable">'+vars.map((v,i)=>'<option value="'+i+'">'+(i?'Feature · ':'Target · ')+E(v.name)+'</option>').join('')+'</select><select id="periodMode" aria-label="Period definition"><option value="monthly">Calendar months</option>'+(T.periods.length?'<option value="periods">Configured periods</option>':'')+'</select></div><p class="muted">PSI compares fixed group shares with the first observed period. Missing months are gaps, not zero.</p><div id="timegrid" class="grid"></div></div><div class="panel"><h2>Compare two periods</h2><div class="row"><select id="periodA" aria-label="Earlier period"></select> vs <select id="periodB" aria-label="Later period"></select></div><div id="compare"></div></div>'
+ function redraw(){
+ const f=vars[+$('field').value], data=f[$('periodMode').value], all=data.filter(r=>r.group==='All records'), x=all.map(r=>E(r.period))
+ const names=[...new Set(data.map(r=>r.group))].filter(g=>g!=='All records')
+ const index=new Map(data.map(r=>[JSON.stringify([r.group,r.period]),r]))
+ $('timegrid').innerHTML=chart('psi','Population stability index')+chart('missing','Missing · %')+chart('volume',xkey)+chart('average',metric)+chart('share','Distribution · share of rows (%)')+chart('trajectory','Target by fixed group')
+ const line=(y,name)=>({x,y,mode:'lines+markers',name:E(name),connectgaps:false})
+ for(const [id,k] of [['psi','psi'],['missing','missing_pct'],['volume','exposure'],['average','rate']])plot(id,[line(all.map(r=>r[k]),k)],{xaxis:{type:'category'}})
+ for(const [id,k] of [['share','percent'],['trajectory','rate']])plot(id,names.map(g=>line(all.map(r=>index.get(JSON.stringify([g,r.period]))?.[k]??null),g)),{xaxis:{type:'category'}})
+ const opts=all.map((r,i)=>'<option value="'+i+'">'+E(r.period)+(r.gap?' · gap':'')+'</option>').join('')
+ $('periodA').innerHTML=$('periodB').innerHTML=opts;$('periodB').value=String(all.length-1)
+ function compare(){table($('compare'),data.filter(r=>[all[+$('periodA').value].period,all[+$('periodB').value].period].includes(r.period)),'period_comparison')}
+ $('periodA').onchange=$('periodB').onchange=compare;compare()
+ }
+ $('field').onchange=$('periodMode').onchange=redraw;redraw()
+}
+function show(mode){
+ current=mode
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===mode))
+ page.querySelectorAll('.js-plotly-plot').forEach(el=>Plotly.purge(el))
+ ;({overview,features:explorer,associations,stability})[mode]()
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page))
+$('theme').onclick=()=>{$('theme').textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode';show(current)}
+show('overview')
+</script></html>

@@ -16,6 +16,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+notebooks/outputs/
+reports/eda/
+notebooks/*.executed.ipynb
 .env
 *.parquet
 *.zip

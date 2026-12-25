@@ -75,3 +75,33 @@ Codex implemented the approved five tasks: opt-in monthly acquisition, validatio
 ## 21 December 2026 — Approved BTS acquisition and verification
 
 Codex used the existing tools, a separate eight-month opt-in configuration and sequential live acquisition after dry run and disk check. November 2022 passed before the remaining seven. Updated registry and acquisition history, inventory, collection guide and [quality results](data_quality.md). Reused both pilots without moving or redownloading. Verified ten monthly Parquet files, registry sizes and hashes, date/field coverage and identifier mappings. All 56 tests passed. BTS field definitions explain sequence semantics, not the cause or date of each change. No identifier edits, incident labels, feature selection, statistical modeling, submission writing or remote publication. Student review of source suitability remains independent.
+
+## 21 December 2026 — Synthetic statistical exploration lab
+
+Codex added [general statistics](../scripts/utilities/exploration.py), [plotting](../scripts/utilities/exploration_plots.py), a [fictional insurance claims notebook](../notebooks/claims_exploration.ipynb), [synthetic tests](../tests/test_exploration.py), README instructions and generated-output ignore rules. Added Matplotlib and ipykernel to the project environment and dependency records. No new statistical framework or external data source.
+
+Verification: `python -m pytest -q tests/test_exploration.py` passed 12 tests after fixing numeric conversion of group keys. `python -m pip check` passed. A fresh project Jupyter kernel executed all seven code cells from the notebooks directory and rendered three figures containing six plots. The checked-in example is output-free. Only synthetic claims and known numerical fixtures were used; no aviation exploration, incident classification, competition decisions, model fitting or submission material. Student verification of assumptions, input meaning and any later application remains pending.
+
+## 21 December 2026 — Interactive synthetic one-way lab
+
+Codex implemented [Fieldbook](../scripts/eda/), its [JSON example](../config/eda_example.json), [tutorial](../notebooks/eda_tutorial.ipynb), [tests](../tests/test_eda.py) and [guide](eda_user_guide.md). Updated README, ignored generated reports, added Plotly and recorded dependencies. The earlier claims notebook now contains locally saved outputs; the source execution test allows these without clearing them.
+
+Verification: `python -m pytest -q` (82 passed, optional local BTS pilot skipped), `python -m pip check` (clean), tutorial code cells and the guide’s synthetic CLI workflow passed. A separate 6,000,000-row synthetic run generated HTML and CSV in about 27.5 seconds locally; each of five one-way tables reconciled to the input count. Checked local navigation, sorting, filtering, themes, charts, comparisons and generated CSV payload; embedded browser download persistence not confirmed. This is not a performance guarantee. No aviation exploration, incident decisions, model or submission material. Student verification of data meaning, independence, exposure and timing remains outstanding.
+
+## 21 December 2026 — Aviation dashboard follow-up
+
+At the student's explicit request, Codex adapted [Fieldbook](../scripts/eda/aviation.py) to real BTS carrier-days, suggested seven exploratory inputs and conditional direction hypotheses, generated three descriptive reports and updated the configuration, dashboard, scatter arithmetic, tests and guide. This extends the preceding synthetic-only work. No fitted model, incident labeling, causal inference or submission writing. Students must independently review candidate choices, timing, assumptions, baseline and recovery definitions.
+
+`python -m scripts.eda.aviation` checked ten local cache hashes against receipts and reconciled 5,782,548 records to 4,682 carrier-days, cancellations and recorded delay counts. Verified outcome switching and feature cards locally. `python -m pytest -q`: 84 passed, optional BTS pilot skipped. No fresh raw-file audit or live source verification.
+
+## 21 December 2026 — Expanded operational context and recovery definitions
+
+Codex extended the aviation configuration, generator, [guide](eda_user_guide.md) and tests. Rebuilt three 13-feature reports from 5,782,548 BTS rows. Separate ORD comparison matched 62 dates with FAA traffic and NOAA daily wind and temperature values. This does not verify weather QC, units, time alignment or capacity. The optional signed excess and sustained-return calculator was tested on invented examples only. Students retain responsibility for evidence, baseline, thresholds, windows and interpretation. No incident was selected or attributed. Commands: `python -m pytest -q` (85 passed, 1 optional skip) and `python -m scripts.eda.aviation` (four reports); checked both explorer layouts locally.
+
+## 22 December 2026 — Incident evidence and baseline setup
+
+Codex verified two primary-source review leads and documented data acquisition triggers in the [guide](eda_user_guide.md). Added a same-weekday baseline option to the [runner](../scripts/eda/aviation.py) using explicitly supplied pre-event reference dates. The calculator retains reference exposures and rejects incomplete inputs. Verified with synthetic tests: 86 passed, one optional local pilot skipped; checked CLI help. No bulk acquisitions, incident classification, real incident estimates, model fitting or publication. Students still verify scope, dates, reference comparability and recovery assumptions.
+
+## 22 December 2026 — Student-approved Delta pilot
+
+After the student confirmed the bounded Delta pilot and assumptions, Codex created an ignored local configuration, verified the DL-to-19790 mapping in the local June and July caches, and ran the approved comparison and two sensitivity rules. The reference dates include the July 4 period; approval for the pilot is not independent verification that these dates were unaffected. Results are descriptive deviations from the selected baseline, not outage attribution or submission material. No data acquisition, fitting, raw edits, commit or push. Tests: 86 passed, one optional check skipped.

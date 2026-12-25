@@ -6,6 +6,24 @@ Data engineering support for the 2026–2027 Modeling the Future Challenge (MTFC
 
 This project investigates aviation disruption outcomes around documented technology failures, using public flight outcomes, dated advisories and company disclosures. Data collection is preliminary. A read-only technical validation utility is implemented; no statistical analysis pipeline or model has been implemented.
 
+## Educational statistics lab · 21 December 2026
+
+**Aviation dashboard:** run `python -m scripts.eda.aviation` from the repository root with the project environment active, then open `reports/eda/aviation_cancellation_rate.html`. See [carrier-day definitions and limits](docs/eda_user_guide.md#aviation-carrier-days). These retrospective comparisons are not incident recovery estimates.
+
+For an interactive offline report, follow the [Fieldbook quick start](docs/eda_user_guide.md) or run the [one-way tutorial](notebooks/eda_tutorial.ipynb). The [example configuration](config/eda_example.json) uses only fictional insurance policy terms.
+
+Open [Exploring a synthetic claims desk](notebooks/claims_exploration.ipynb) in VS Code with the Jupyter extension, select the repository's `.venv` Python kernel and choose **Run All**. It generates fictional claims in memory and reads no project records. To refresh an older environment or check the examples from the repository root:
+
+```sh
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q tests/test_exploration.py
+```
+
+The [statistics helpers](scripts/utilities/exploration.py) and [plot helpers](scripts/utilities/exploration_plots.py) accept a pandas DataFrame or DuckDB relation. Filter large inputs first: requested columns are collected into memory. Supply field names explicitly. Use `by=None` for pooled exposure calculations or name the grouping columns. Missing values (nulls and empty strings) are not zeros. See the notebook for examples, assumptions and limits.
+
+Plots return Matplotlib axes without saving files. Keep generated files under `notebooks/outputs/` or save a local notebook copy as `notebooks/claims_exploration.executed.ipynb` (both ignored). Keep the shared example output-free. This is a teaching utility, not an aviation analysis pipeline.
+
 ## Research objectives and student responsibilities
 
 Support reproducible acquisition, provenance tracking, variable documentation and technical validation for Aviation Systemic Technology Risk Research. Students independently determine research questions, methodology, causal interpretation, incident classifications and conclusions, and author all competition submissions. AI assistance here is limited to engineering, source discovery, technical documentation and educational support.
